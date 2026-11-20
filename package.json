@@ -3,6 +3,14 @@
   "version": "2.0.0",
   "private": true,
   "description": "Branch and PR review skill for oh-my-pi with role-backed read-only reviewer agents and spec-kit aware review that complements /speckit.converge.",
+  "keywords": ["oh-my-pi", "omp", "omp-plugin", "code-review", "pull-request", "spec-kit", "ai-agents"],
+  "homepage": "https://github.com/jbspeakr/branch-review#readme",
+  "bugs": "https://github.com/jbspeakr/branch-review/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jbspeakr/branch-review.git"
+  },
   "license": "MIT",
+  "author": "Jan Brennenstuhl (https://github.com/jbspeakr)",
   "omp": {}
 }

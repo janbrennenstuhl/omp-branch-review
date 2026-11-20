@@ -7,8 +7,8 @@
 Six specialist reviewers read your change in parallel. An independent verifier tries to refute every claim.<br>
 Only what survives reaches you, with a `path:line`, the evidence, and the smallest fix.
 
-[![Version](https://img.shields.io/badge/version-2.0.0-2563eb?style=flat-square)](package.json)
-[![License: MIT](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](package.json)
+[![Version](https://img.shields.io/badge/version-2.0.0-2563eb?style=flat-square)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE.md)
 [![oh-my-pi plugin](https://img.shields.io/badge/oh--my--pi-plugin-7c3aed?style=flat-square)](https://github.com/can1357/oh-my-pi)
 [![spec-kit ready](https://img.shields.io/badge/spec--kit-ready-f59e0b?style=flat-square)](docs/spec-kit.md)
 [![Read-only by design](https://img.shields.io/badge/review-read--only-0d9488?style=flat-square)](docs/how-it-works.md#safety)
@@ -180,6 +180,10 @@ Per-role recommendations, budget and local profiles: [docs/models.md](docs/model
 | [Spec-kit](docs/spec-kit.md) | The spec as review intent, the boundary to `/speckit.converge`, and the `after_implement` hook. |
 | [Fixing findings](docs/fixing-findings.md) | Triage, fix, test, and commit with `branch-review-fix`. |
 
+## 🙌 Contributing
+
+Bug reports, false-positive reports, and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems in private, as described in [SECURITY.md](SECURITY.md). Changes per release are in the [changelog](CHANGELOG.md).
+
 ## 📄 License
 
-MIT
+[MIT](LICENSE.md) © Jan Brennenstuhl
