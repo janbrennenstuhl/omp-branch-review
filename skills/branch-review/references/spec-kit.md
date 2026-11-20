@@ -73,4 +73,4 @@ The review does not edit `tasks.md` and prints no task lines. When the report ha
 
 ## Hook
 
-`spec-kit/branch-review/` in this package is a spec-kit extension that registers this review as an optional `after_implement` hook. Install it in a project with `specify extension add --dev <path-to-package>/spec-kit/branch-review`.
+`extension/` in this package is a spec-kit extension that registers this review as an optional `after_implement` hook. Install it in a project with `specify extension add --dev <path-to-package>/spec-kit/branch-review`.

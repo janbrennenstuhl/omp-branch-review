@@ -18,7 +18,7 @@ All arguments are optional.
 | Reviews | The current branch against its base. | The PR head against the PR base. |
 | Where | Your checkout, or a snapshot worktree if it is dirty. | A dedicated worktree. Your working tree is not used. |
 | Project checks | On by default. | Off by default. Never run for fork PRs. |
-| Intent comes from | Spec-kit feature, your request, commits, a committed plan. | Spec-kit feature, PR body, linked issues, commits. |
+| Intent comes from | Spec Kit feature, your request, commits, a committed plan. | Spec Kit feature, PR body, linked issues, commits. |
 
 In branch mode the base is taken from `--base`, then `origin/HEAD`, then `main`, then `master`. You need to be on a named branch that is not the base.
 
@@ -28,8 +28,8 @@ In branch mode the base is taken from `--base`, then `origin/HEAD`, then `main`,
 |---|---|
 | `<N>`, `#<N>`, PR URL | Review that pull request. |
 | `--base <ref>` | Override the base branch. |
-| `--spec <dir>` | Review against this spec-kit feature directory. |
-| `--no-spec` | Ignore spec-kit artifacts. |
+| `--spec <dir>` | Review against this Spec Kit feature directory. |
+| `--no-spec` | Ignore Spec Kit artifacts. |
 | `--scope head` | Default. Review committed `HEAD` only. Uncommitted changes are ignored and reported as such. |
 | `--scope worktree` | Branch mode only. Also review staged, unstaged, and untracked changes. Use it right after an implementation run that has not committed yet. |
 | `--depth quick` | Correctness, tests, and simplicity only. No security reviewer, no second opinion, no separate verifier agent. |
@@ -90,7 +90,7 @@ A green suite proves only what its tests assert. The report never says a behavio
 
 **Confidence** is the probability that the finding survives a skeptical maintainer reading the same code. 0.9 and above means trigger and effect were traced end to end. Nothing below 0.7 is reported.
 
-**Requirement coverage.** Appears when the intent has requirement IDs, for example acceptance criteria in a linked issue. It does not appear for a spec-kit feature: there the gap inventory belongs to `/speckit.converge`. See [Spec-kit](spec-kit.md).
+**Requirement coverage.** Appears when the intent has requirement IDs, for example acceptance criteria in a linked issue. It does not appear for a Spec Kit feature: there the gap inventory belongs to `/speckit.converge`. See [Spec Kit](spec-kit.md).
 
 **Simplification opportunities.** Code that could be deleted, shrunk, or replaced by the standard library or an existing mechanism. Optional work that never changes the verdict.
 
