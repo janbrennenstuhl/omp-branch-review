@@ -1,0 +1,34 @@
+schema_version: "1.0"
+
+extension:
+  id: branch-review
+  name: "Branch Review"
+  version: "2.0.0"
+  description: "Read-only review of the implemented feature branch against spec, plan, tasks, and constitution"
+  license: MIT
+
+requires:
+  speckit_version: ">=0.2.0"
+  tools:
+    - name: git
+      required: true
+    - name: omp
+      required: false
+
+provides:
+  commands:
+    - name: speckit.branch-review.run
+      file: commands/speckit.branch-review.run.md
+      description: "Review the implemented feature branch with the branch-review skill"
+
+hooks:
+  after_implement:
+    command: speckit.branch-review.run
+    priority: 20
+    optional: true
+    prompt: "Review the implementation against the spec before merge?"
+    description: "Read-only branch review after implementation"
+
+tags:
+  - review
+  - verification
