@@ -39,8 +39,8 @@ AI reviewers are cheap to run and expensive to read. Most of them bury two real 
 branch-review is a plugin for [oh-my-pi](https://github.com/can1357/oh-my-pi) (`omp`).
 
 ```sh
-git clone https://github.com/jbspeakr/branch-review.git
-omp plugin link ./branch-review
+git clone https://github.com/jbspeakr/omp-branch-review.git
+omp plugin link ./omp-branch-review
 ```
 
 Then, on any feature branch:
