@@ -4,7 +4,9 @@ description: "Review the implemented feature branch with the branch-review skill
 
 # Review the Implemented Feature
 
-Review the current feature branch against its spec-kit feature. The review runs the project's documented test and lint commands and changes no source files.
+Review the current feature branch with its spec-kit feature as the intent. The review runs the project's documented test and lint commands and changes no source files.
+
+This command does not repeat `/speckit.converge`. Converge finds work that is not built yet and appends it to `tasks.md`. This review finds defects in the code that was built and gives a merge verdict. It never writes tasks.
 
 ## User Input
 
@@ -27,7 +29,6 @@ Pass any user input through as extra arguments of the skill.
 
 Print the report unchanged. Then, depending on its verdict:
 
-- **REQUEST CHANGES** or **DISCUSS**: offer two ways forward. Edit files only after the user chooses.
-  - Fix directly: load the `branch-review-fix` skill with the bundle path that the report prints.
-  - Through spec-kit: append the report's follow-up task lines to `tasks.md` in the feature directory, then run `/speckit.implement`.
+- The report has the finding **Feature is not converged**: say that `/speckit.converge` and then `/speckit.implement` come first, and that the review should run again afterwards. Do not append tasks to `tasks.md` yourself.
+- **REQUEST CHANGES** or **DISCUSS** with other findings: offer the `branch-review-fix` skill with the bundle path that the report prints. Edit files only after the user agrees.
 - **APPROVE**: say that the branch is ready for the user's merge or PR step.

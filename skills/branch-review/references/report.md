@@ -26,17 +26,14 @@ If a skill named `simple-english` is available, read `skill://simple-english` an
   **Evidence:** ...
   **Smallest fix:** ...
 
-### Spec conformance
-<covered> of <total> requirements covered. Tasks: <done> of <total> done, <phantom> done without code.
+### Requirement coverage
+<covered> of <total> requirements covered.
 
 | ID | Status | Code | Test | Note |
 |---|---|---|---|---|
-| FR-003 | missing | – | – | see finding 1 |
-| US2/AC1 | partial | `path:line` | – | no test asserts the 409 response |
-| SC-002 | unverifiable | | | needs a load measurement |
-
-Follow-up tasks:
-- [ ] Reject expired tokens in `internal/auth/refresh.go`, per FR-003 (missing)
+| AC-2 | missing | – | – | see finding 1 |
+| AC-4 | partial | `path:line` | – | no test asserts the 409 response |
+| AC-5 | unverifiable | | | needs a load measurement |
 
 ### Simplification opportunities
 - `path/to/file:42` | `stdlib`: 27-line parser. Use `URLSearchParams` instead.
@@ -50,11 +47,19 @@ net: -26 lines possible.
 ## Rules
 
 - Order findings by priority, then confidence.
-- **Spec conformance** appears only with a spec-kit feature or an intent with requirement IDs. The table lists only rows that are not `covered`. If every row is covered, print the count line alone.
+- **Requirement coverage** appears only when the intent has requirement IDs and is not a spec-kit feature. The table lists only rows that are not `covered`. If every row is covered, print the count line alone.
+- **Spec-kit feature:** never print a coverage section, a conformance count, or task lines. The inventory of unbuilt work belongs to `/speckit.converge`. Unbuilt work appears once, as the finding **Feature is not converged** from `references/spec-kit.md`, in this form:
+
+  ```markdown
+  - P1 | completeness | confidence: 0.9 | `specs/012-token-refresh/tasks.md` | FR-007, US2/AC3, T014 | sources: Spec
+    **Problem:** Feature is not converged. Three items have no implementing code.
+    **Evidence:** FR-007: no rate limit on `/refresh`. US2/AC3: no revocation path. T014: marked done, `Revoke` is never called.
+    **Smallest fix:** Run `/speckit.converge`, then `/speckit.implement`, then review again.
+  ```
 - **Checks** lists every command from `checks.md` with its result. A finding from a failing check has the source `Checks`. Never describe a behavior as working because checks passed. Omit the **Judge** line when the judge was not used.
 - **Coverage gaps** appears only when a reviewer failed, a planned reviewer was skipped, a part of the diff was not reviewed, a check could not run, or a check fails on the merge-base as well. With a gap in `Correctness` or `Spec`, the verdict cannot be APPROVE.
 - For a mixed branch, split **Findings** into named subsections: the primary feature first, then each material adjacent change. Label the verdict as branch-wide and say which subsection drives it. Group simplification opportunities the same way when they span more than one change.
 - Empty sections read `No verified findings.` or `No verified simplification opportunities.`
 - Simplification tags are only `delete`, `stdlib`, `native`, `yagni`, or `shrink`. Keep correctness, security, performance, testing, validation, and accessibility concerns out of that section.
-- No praise, no scores beyond the conformance count, no generic action plans, no list of dropped suspicions. Dropped candidates are in `findings.json`.
+- No praise, no scores beyond the coverage count, no generic action plans, no list of dropped suspicions. Dropped candidates are in `findings.json`.
 - End with the bundle path, so the reader can open `findings.json`.

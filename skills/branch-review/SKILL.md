@@ -5,7 +5,8 @@ description: >
   with a PR number or URL, on the current branch, or as the review step after
   a spec-kit implementation run. Checks the change against its stated intent
   or spec-kit feature (spec, plan, tasks, constitution) for necessity,
-  simplicity, completeness, and correctness. Dispatches the role-backed br-*
+  simplicity, completeness, and correctness. Complements /speckit.converge
+  and does not replace it: unbuilt work is handed to converge, not listed. Dispatches the role-backed br-*
   reviewer agents in parallel, verifies every candidate with an independent
   verifier agent, and prints an evidence-ranked local report with a verdict.
   Runs the project's own test and lint commands on your branches. Never
@@ -130,7 +131,7 @@ Because `context` reaches every item, keep intent, rules, PR text, and spec path
 | Item `name` | `agent` | When | Item `task` carries |
 |---|---|---|---|
 | `Correctness` | `br-correctness` | always | Paths of `contracts.md`, `intent.md`, `rules.md`, `architecture.md`, `checks.md`. |
-| `Spec` | `br-spec` | `intent.md` has at least one requirement with an ID or an acceptance criterion | Path of `intent.md`. Spec-kit: the feature directory and the constitution path. |
+| `Spec` | `br-spec` | `intent.md` has at least one requirement with an ID or an acceptance criterion | Path of `intent.md`. Spec-kit: the statement that the intent is a spec-kit feature, the feature directory, and the constitution path. |
 | `Security` | `br-security` | always, except `--depth quick` | Paths of `files.txt`, `contracts.md`, `rules.md`. |
 | `Tests` | `br-tests` | the change touches production or test code | Paths of `contracts.md`, `intent.md`, `checks.md`. The project's test layout if `rules.md` names it. |
 | `Simplicity` | `br-simplicity` | the change adds production code | Paths of `intent.md`, `rules.md`. |
@@ -165,7 +166,7 @@ Every reviewer output is a candidate, not a finding.
    - A fix location outside the diff is fine when the branch creates the gap. State that link in **Evidence**. Never move a citation onto an unrelated changed line.
    - Fixes at several locations cite each full `path:line` beside its instruction.
    - A proposed new file is never presented as an existing location.
-7. In spec-kit mode, merge the `requirements` rows of `br-spec` as `references/spec-kit.md` describes.
+7. In spec-kit mode, apply section 4 of `references/spec-kit.md` to the result of `br-spec`. Unbuilt work becomes one hand-off finding for `/speckit.converge`, never a list.
 
 A deliberate design can still break an established architectural contract. Keep such a concern with evidence and a concrete question. Do not use test-gap confidence as confidence that the behavior is broken.
 

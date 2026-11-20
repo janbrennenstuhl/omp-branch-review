@@ -4,7 +4,7 @@ extension:
   id: branch-review
   name: "Branch Review"
   version: "2.0.0"
-  description: "Read-only review of the implemented feature branch against spec, plan, tasks, and constitution"
+  description: "Read-only code review of the implemented feature branch, with spec, plan, and constitution as intent. Complements /speckit.converge."
   license: MIT
 
 requires:
@@ -26,7 +26,7 @@ hooks:
     command: speckit.branch-review.run
     priority: 20
     optional: true
-    prompt: "Review the implementation against the spec before merge?"
+    prompt: "Review the branch for defects before you open a PR? Run /speckit.converge first if remaining work is still open."
     description: "Read-only branch review after implementation"
 
 tags:

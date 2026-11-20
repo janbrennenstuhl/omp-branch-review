@@ -2,7 +2,7 @@
   "name": "omp-branch-review",
   "version": "2.0.0",
   "private": true,
-  "description": "Branch and PR review skill for oh-my-pi with role-backed read-only reviewer agents and spec-kit conformance review.",
+  "description": "Branch and PR review skill for oh-my-pi with role-backed read-only reviewer agents and spec-kit aware review that complements /speckit.converge.",
   "license": "MIT",
   "omp": {}
 }

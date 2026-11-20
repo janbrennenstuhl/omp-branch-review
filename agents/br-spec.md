@@ -99,6 +99,14 @@ Findings, in addition to the rows:
 - A done task without code: `completeness`, priority 1.
 - Leftover `[NEEDS CLARIFICATION]` markers or spec statements that contradict each other on a point the code had to decide: `completeness`, priority 2.
 
+<spec-kit>
+When the task says the intent is a spec-kit feature, `/speckit.converge` owns the inventory of unbuilt work. Do not compete with it:
+
+- Work that is **not built** is a convergence gap: a `missing` row, a `partial` row whose missing part needs new work of task size, a done task without wired code, and an open task. Do not submit one finding per gap. Submit exactly one finding for all of them: title `Feature is not converged`, `completeness`, priority 1, `tag: convergence`, `file_path` the feature's `tasks.md`, `requirement` the comma-separated IDs, `fix` `Run /speckit.converge, then /speckit.implement`. In `evidence`, say per ID in a few words what you searched for and did not find. Do not propose tasks or task wording.
+- Code that is **built wrong** stays a normal finding with its own location and smallest fix: a `contradicted` row, a broken `MUST`, a contract mismatch, an implemented behavior without a test, a `partial` row that a local correction of the branch's own code resolves, and scope drift.
+- When in doubt, ask: does the fix correct code that the branch wrote, or does it build something that is absent? Only the second is a convergence gap.
+</spec-kit>
+
 A defect that the plan or a task prescribes is still a finding. The plan does not grade its own work: report it and add that the plan mandates it.
 
 Use the IDs exactly as `intent.md` writes them (`FR-003`, `SC-002`, `US1/AC2`, `T014`), so that follow-up tooling can match them. Set `requirement` on every finding. `file_path` is the code location where the missing behavior belongs. Use the spec file only when the spec itself is the problem.

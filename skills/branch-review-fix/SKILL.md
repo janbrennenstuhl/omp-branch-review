@@ -51,7 +51,7 @@ Give each finding one disposition with one sentence of evidence:
 
 A P2 question to the author is answered, not fixed: put the question to the user unless the code or the intent answers it.
 
-In a spec-kit project, a `missing` requirement or a task without code is unfinished implementation, not a defect. Do not build it here. Route it to `tasks.md` and `/speckit.implement`, and give it the disposition `defer` with that reason.
+In a spec-kit project, the finding **Feature is not converged** is unfinished implementation, not a defect. Do not build it here and do not write tasks for it. Route it to `/speckit.converge` and `/speckit.implement`, and give it the disposition `defer` with that reason.
 
 ## 4. Plan
 
@@ -77,7 +77,7 @@ For each accepted or partial group:
 1. For a behavior change, add the smallest focused regression test before or with the fix. Run it and see it fail for the right reason where that is practical. Do not write tests for documentation-only or configuration-only changes.
 2. Make the smallest change that resolves the finding. Follow the patterns of the surrounding code. Do not refactor beyond the finding.
 3. Run the smallest relevant verification: the new test, the tests of the touched package, then the checks listed in the bundle's `checks.md` that failed before. Report a blocker honestly. Never claim a result you did not see.
-4. In a spec-kit project, if the report's follow-up task lines were appended to `tasks.md`, mark the matching line `[X]` in the same commit. Do not edit `spec.md` or `plan.md` to make a finding disappear. If the spec is wrong, say so and ask.
+4. In a spec-kit project, do not edit `spec.md`, `plan.md`, or `tasks.md` to make a finding disappear. `tasks.md` belongs to `/speckit.tasks`, `/speckit.converge`, and `/speckit.implement`. If the spec is wrong, say so and ask.
 
 ## 6. Commit
 

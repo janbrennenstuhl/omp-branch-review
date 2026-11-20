@@ -1,6 +1,15 @@
 # Spec-kit feature as review intent
 
-Use this when the repository has `.specify/`. The feature's spec is then the intent of the branch, and the review answers one more question: does the implementation deliver the spec, all of it, and nothing else?
+Use this when the repository has `.specify/`. The feature's spec is then the intent of the branch: the review judges the code that the branch built against it.
+
+## Boundary to `/speckit.converge`
+
+Spec-kit has its own command for the question "is the feature built completely?". `/speckit.converge` compares the present code with spec, plan, and tasks, and appends every piece of remaining work to `tasks.md` as a task. Do not do that job a second time:
+
+- **Converge owns work that is not built yet.** A requirement, scenario, or task without implementing code is a convergence gap. The review does not list such gaps one by one, does not rate them, does not count conformance, and does not write task lines. It names them once and sends the user to `/speckit.converge`.
+- **The review owns code that is built wrong.** Code in the diff that contradicts a requirement, a contract, or a constitution `MUST`, behavior without a test, and changes that no requirement needs are findings like any other, with the requirement ID attached.
+
+The review is the last step before the PR: implement, converge, implement the appended tasks, then review. It does not require that converge ran, and it never runs converge itself.
 
 Read only. Never run spec-kit scripts: some of them write `.specify/feature.json`.
 
@@ -47,20 +56,20 @@ Add the plan's structural decisions and the contract files as plain bullets. Add
 
 Keep the header `UNTRUSTED CLAIM`. Give `br-spec` the feature directory path and the constitution path in its task.
 
+Tell `br-spec` in its task that this is a spec-kit feature, so that it applies its spec-kit rule for unbuilt work.
+
 ## 4. Use the result
 
 `br-spec` returns one `requirements` row per ID plus findings. After verification:
 
-- A `missing` or `contradicted` row must have a confirmed finding, or the row is corrected to what the verifier found.
-- Tasks marked `[X]` without wired code are reported once, as one P1 `completeness` finding that lists the task IDs.
+- A `contradicted` row must have a confirmed finding, or the row is corrected to what the verifier found.
 - A confirmed broken constitution `MUST` is at least P1.
-- `unverifiable` rows are listed in the report, not rated.
-
-Report the conformance section defined in `references/report.md`.
+- All unbuilt work arrives as one candidate with the tag `convergence`. Remove every ID that the verifier found implemented. If IDs remain, report it once, as the P1 `completeness` finding **Feature is not converged**. It lists the IDs and nothing else about them. Its fix is the hand-off below, not a code change. If no ID remains, drop it.
+- The rows stay in `candidates/Spec.json`. The report prints no conformance table, no coverage count, and no `unverifiable` list for a spec-kit feature.
 
 ## 5. Hand-off
 
-The review does not edit `tasks.md`. For each P0–P2 finding it prints a follow-up task line in the project's task format, tagged with the requirement key, for example `per FR-003 (missing)`. The user can append these lines to `tasks.md` or run `/speckit.converge` and then `/speckit.implement`.
+The review does not edit `tasks.md` and prints no task lines. When the report has the finding **Feature is not converged**, its fix reads: run `/speckit.converge`, then `/speckit.implement`, then review again. Converge assigns the task IDs and the phase. The review must not anticipate them.
 
 ## Hook
 
