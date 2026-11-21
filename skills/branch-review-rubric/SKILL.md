@@ -25,8 +25,10 @@ Report an issue only when all of these hold:
 
 1. **The branch causes it.** The change introduces it, makes it worse, or makes it reachable. An older defect that the change does not touch is out of scope.
 2. **You traced it.** You read the code on both sides of the problem: the producer and the consumer, the caller and the callee, the check and the use. A defect needs a concrete trigger and a concrete effect.
-3. **It is not deliberate.** The stated intent, a code comment, or a test does not show that the author chose this behavior. A deliberate choice that breaks an established project rule is a design question, not a defect: say so.
+3. **It is not deliberate.** The stated intent, a code comment, or a test does not show that the author chose this behavior. A deliberate choice that breaks an established project rule, or that is unsafe for a concrete input you can name, is a design question, not a defect: say so.
 4. **A specific fix exists.** You can name the smallest change and where it belongs.
+
+Report one finding per root cause or violated rule. When the same rule is broken in several places, cite the first and list the others in `evidence`.
 
 Do not report:
 

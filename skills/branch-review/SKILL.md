@@ -143,7 +143,7 @@ Ask the scoped reviewers to name the affected requirement or user journey per fi
 
 **Large changes.** Above about 3,000 changed lines or 40 files, split `Correctness` into two to four items by package or directory. Give each its file list and the full bundle. Do not split the other reviewers. Do not add other reviewer types.
 
-Collect every result before you continue. If results are pending, use `wait`. Never poll. If a reviewer fails or returns no structured result, dispatch it once more. If it fails again, record a coverage gap and continue.
+Collect every result before you continue. If results are pending, use `wait`. Never poll. If a reviewer fails or returns no structured result, dispatch it once more. Retry failed reviewers one at a time: reviewers that fail together often hit the same provider limit, and a parallel retry fails the same way. If it fails again, record a coverage gap and continue.
 
 Save each reviewer's raw result as `candidates/<name>.json` in the bundle directory.
 
@@ -182,7 +182,7 @@ Priorities:
 Verdict:
 
 - **REQUEST CHANGES**: at least one verified P0 or P1.
-- **DISCUSS**: only P2 findings, a design or scope question, or a coverage gap in `Correctness` or `Spec`.
+- **DISCUSS**: only P2 findings, a design or scope question, or a coverage gap in `Correctness`, `Spec`, or `Security`.
 - **APPROVE**: nothing above P3 and no such coverage gap. Simplification opportunities never change the verdict.
 
 ## 6. Report

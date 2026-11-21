@@ -57,7 +57,7 @@ net: -26 lines possible.
     **Smallest fix:** Run `/speckit.converge`, then `/speckit.implement`, then review again.
   ```
 - **Checks** lists every command from `checks.md` with its result. A finding from a failing check has the source `Checks`. Never describe a behavior as working because checks passed. Omit the **Judge** line when the judge was not used.
-- **Coverage gaps** appears only when a reviewer failed, a planned reviewer was skipped, a part of the diff was not reviewed, a check could not run, or a check fails on the merge-base as well. With a gap in `Correctness` or `Spec`, the verdict cannot be APPROVE.
+- **Coverage gaps** appears only when a reviewer failed, a planned reviewer was skipped, a part of the diff was not reviewed, a check could not run, or a check fails on the merge-base as well. With a gap in `Correctness`, `Spec`, or `Security`, the verdict cannot be APPROVE.
 - For a mixed branch, split **Findings** into named subsections: the primary feature first, then each material adjacent change. Label the verdict as branch-wide and say which subsection drives it. Group simplification opportunities the same way when they span more than one change.
 - Empty sections read `No verified findings.` or `No verified simplification opportunities.`
 - Simplification tags are only `delete`, `stdlib`, `native`, `yagni`, or `shrink`. Keep correctness, security, performance, testing, validation, and accessibility concerns out of that section.

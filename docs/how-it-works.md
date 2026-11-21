@@ -31,9 +31,9 @@ flowchart TD
 
 | Reviewer | Looks for | Runs |
 |---|---|---|
-| **Correctness** | Bugs, failure paths, contract breaks, integration gaps, architectural fit. | Always |
+| **Correctness** | Bugs, failure paths, contract breaks, integration gaps, broken project rules, statements the change made false, architectural fit. | Always |
 | **Spec** | Traces each requirement, acceptance scenario, and task to code and tests. In a spec-kit project it reports code that contradicts the spec and hands unbuilt work to `/speckit.converge`. | When the intent has requirements |
-| **Security** | Source-to-sink vulnerabilities, bypassed controls, secrets, unsafe dependency, CI, and shell changes. | Always, except `--depth quick` |
+| **Security** | Source-to-sink vulnerabilities, checks that guard another value than the one used, bypassed controls, weakened guards, secrets, unsafe dependency, CI, and shell changes. | Always, except `--depth quick` |
 | **Tests** | Missing regression protection, weak assertions, untested failure paths. | When code or tests change |
 | **Simplicity** | Code that could be deleted, shrunk, or replaced by an existing mechanism, and scope beyond the intent. | When production code is added |
 | **Fresh eyes** | A second opinion from a different model family. Sees only the diff and the code: no intent, no PR text, no project rules. | Always, except `--depth quick` |
