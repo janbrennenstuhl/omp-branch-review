@@ -15,7 +15,7 @@ Spec-kit already has a command that compares code with the spec: `/speckit.conve
 | **Question** | Is the feature built completely? | Is what was built safe to merge? |
 | **Looks at** | The present state of the code against spec, plan, and tasks. No Git, no diff, no history. | The diff of the branch against its merge-base, with the surrounding code. |
 | **Finds** | Work that is not built yet: `missing`, `partial`, `unrequested`. | Defects in code that exists: bugs, vulnerabilities, weak tests, contract breaks, needless code. |
-| **Evidence** | One assessment pass. | Six reviewers, then a verifier that tries to refute every claim. |
+| **Evidence** | One assessment pass. | Up to eight reviewers, then a verifier that tries to refute every claim. |
 | **Writes** | Appends a `Convergence` phase with new tasks to `tasks.md`. | Nothing in your repository. A local report. |
 | **Result** | `converged` or `tasks_appended`. | APPROVE, DISCUSS, or REQUEST CHANGES. |
 | **Next step** | `/speckit.implement`, then converge again. | Merge, or [branch-review-fix](fixing-findings.md). |

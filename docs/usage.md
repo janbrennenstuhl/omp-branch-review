@@ -32,7 +32,7 @@ In branch mode the base is taken from `--base`, then `origin/HEAD`, then `main`,
 | `--no-spec` | Ignore spec-kit artifacts. |
 | `--scope head` | Default. Review committed `HEAD` only. Uncommitted changes are ignored and reported as such. |
 | `--scope worktree` | Branch mode only. Also review staged, unstaged, and untracked changes. Use it right after an implementation run that has not committed yet. |
-| `--depth quick` | Correctness, tests, and simplicity only. No security reviewer, no second opinion, no separate verifier agent. |
+| `--depth quick` | Correctness, tests, and simplicity only. No security, data flow, or architecture reviewer, no second opinion, no separate verifier agent. |
 | `--checks` / `--no-checks` | Run or skip the project's test, build, and lint commands. |
 | `--no-judge` | Do not use the `judge` role on large changes. See [Models](models.md#the-judge-role). |
 | `--fix` | Branch mode only. After the report, continue with [branch-review-fix](fixing-findings.md). |

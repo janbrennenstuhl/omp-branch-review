@@ -4,7 +4,7 @@
 
 **A review panel for your branch, before a human ever opens the PR.**
 
-Six specialist reviewers read your change in parallel. An independent verifier tries to refute every claim.<br>
+Eight specialist reviewers read your change in parallel. An independent verifier tries to refute every claim.<br>
 Only what survives reaches you, with a `path:line`, the evidence, and the smallest fix.
 
 [![Version](https://img.shields.io/badge/version-2.0.0-2563eb?style=flat-square)](CHANGELOG.md)
@@ -84,7 +84,7 @@ Nine of the eleven candidates did not survive verification. You never see them, 
 
 | | |
 |---|---|
-| 🧑‍⚖️ **Six specialist reviewers** | Correctness, spec, security, tests, simplicity, and a context-free second opinion from a different model family. |
+| 🧑‍⚖️ **Eight specialist reviewers** | Correctness, data flow, architecture, spec, security, tests, simplicity, and a context-free second opinion from a different model family. |
 | 🛡️ **Adversarial verification** | An independent verifier confirms, refutes, or marks each candidate as pre-existing before anything is reported. |
 | 📐 **Spec-kit aware** | Uses spec, plan, contracts, and constitution as the intent. Reports code that contradicts them. [Complements `/speckit.converge`](#-branch-review-and-speckitconverge) and does not replace it. |
 | 🧪 **Real check results** | Runs the test, build, and lint commands your project already documents. Tells failures your branch caused from ones that were there before. |
@@ -112,7 +112,7 @@ All flags and defaults: [docs/usage.md](docs/usage.md).
 flowchart LR
     A[Branch or PR] --> B[Scope and intent]
     B --> C[Project checks]
-    C --> D{{Six reviewers<br>in parallel}}
+    C --> D{{Eight reviewers<br>in parallel}}
     D --> E[Deduplicate]
     E --> F{{Verifier<br>tries to refute}}
     F --> G[Report and verdict]
@@ -136,7 +136,7 @@ Details and safety guarantees: [docs/how-it-works.md](docs/how-it-works.md).
 | **Question** | Is the feature built completely? | Is what was built safe to merge? |
 | **Looks at** | The present state of the code against spec, plan, and tasks. No Git, no diff. | The diff of the branch against its merge-base, with the surrounding code. |
 | **Finds** | Work that is **not built yet**: `missing`, `partial`, `unrequested`. | Code that is **built wrong**: bugs, vulnerabilities, weak tests, contract breaks, needless code. |
-| **Evidence** | One assessment pass. | Six reviewers, then a verifier that tries to refute every claim. |
+| **Evidence** | One assessment pass. | Up to eight reviewers, then a verifier that tries to refute every claim. |
 | **Writes** | Appends new tasks to `tasks.md`. | Nothing in your repository. A local report. |
 | **Result** | `converged` or `tasks_appended`. | APPROVE, DISCUSS, or REQUEST CHANGES. |
 

@@ -8,7 +8,7 @@ branch-review never names a model. Each agent names **roles**, and you decide wh
 
 | Role | Used by | What the job needs |
 |---|---|---|
-| `review` | Correctness, Spec | The deepest reasoning you accept for review cost. Traces callers, contracts, and requirements across files. |
+| `review` | Correctness, Spec, Data flow, Architecture | The deepest reasoning you accept for review cost. Traces callers, contracts, and requirements across files. |
 | `security` | Security | A model tuned or approved for vulnerability work. Falls back to `review`. |
 | `review_alt` | Fresh eyes | A model from a **different family** than `review`. It sees only the diff and the code, to catch what the main reviewers share as a blind spot. |
 | `review_verify` | Verifier | Skeptical, precise reading. This model decides which candidates survive, so it sets the precision of the whole review. |
@@ -21,13 +21,13 @@ A role that is not configured is skipped, and the next entry applies.
 
 | Agent | Resolution order |
 |---|---|
-| Correctness, Spec | `review` → `slow` |
+| Correctness, Spec, Data flow, Architecture | `review` → `slow` |
 | Security | `security` → `review` → `slow` |
 | Fresh eyes | `review_alt` → `default` |
 | Verifier | `review_verify` → `plan` → `slow` |
 | Tests, Simplicity | `review_fast` → `default` |
 
-If your `default` role is a small, fast model, set at least `review_alt` and `review_fast`. Otherwise three of the six reviewers run on it.
+If your `default` role is a small, fast model, set at least `review_alt` and `review_fast`. Otherwise three of the eight reviewers run on it.
 
 ## Recommended models
 
@@ -35,7 +35,7 @@ These are starting points, reasoned from what each role needs. They are not benc
 
 | Role | First choice | Alternative | Why |
 |---|---|---|---|
-| `review` | **Claude Opus 5.5** `:high` | GPT 6.2 Sol `:high` | The two main lanes need long, multi-file reasoning. This is where the strongest model pays off most. |
+| `review` | **Claude Opus 5.5** `:high` | GPT 6.2 Sol `:high` | The four main lanes need long, multi-file reasoning. This is where the strongest model pays off most. |
 | `review_alt` | **GPT 6.2 Sol** `:high` | Claude Opus 5.5, if `review` is Sol | Only the family difference matters. Pick the strongest model from the family that `review` is *not*. |
 | `review_verify` | **GPT 6.2 Sol** `:high` | Claude Opus 5.5 `:high` | A verifier from another family than `review` does not share the reviewer's mistakes. Most candidates come from the `review` lanes. |
 | `security` | A security-tuned model, if you have one | Claude Opus 5.5 `:high` | Leave it unset to reuse `review`. |
@@ -112,7 +112,7 @@ task:
     br-security: openrouter/anthropic/claude-opus-5.5:xhigh
 ```
 
-The agents are `br-correctness`, `br-spec`, `br-security`, `br-tests`, `br-simplicity`, `br-fresh-eyes`, and `br-verifier`.
+The agents are `br-correctness`, `br-dataflow`, `br-architecture`, `br-spec`, `br-security`, `br-tests`, `br-simplicity`, `br-fresh-eyes`, and `br-verifier`.
 
 ## The judge role
 

@@ -8,14 +8,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
-- `br-correctness` reads the branch history first, probes inputs that almost match a new condition, follows changed errors to the final outcome in their consumers, reports documentation and comments the change made false, and checks the change against the project rules in `rules.md`.
-- `br-security` compares the value each check reads with the value the protected step uses, and reports weakened lint rules, scanner rules, guard tests, and shared redaction or validation helpers.
+- `br-dataflow`, a new reviewer. It follows each value the change adds or alters from every writer to every reader. It reports readers that expect another form, old data that the new code mishandles, checks that guard another value than the one used, changed errors that alter what a consumer returns, and facts stored twice.
+- `br-architecture`, a new reviewer. It checks the change against the project's binding rules, accepted decisions, declared boundaries, and existing concepts and mechanisms, and reports documentation and comments the change made false. `br-correctness` no longer judges architectural fit.
+- `br-correctness` reads the branch history first and probes inputs that almost match a new condition.
+- `br-security` reports weakened lint rules, scanner rules, guard tests, and shared redaction or validation helpers.
 
 ### Changed
 
 - A review in which `Security` did not finish can no longer end in APPROVE.
 - `br-verifier` no longer refutes a candidate on a protected subject only because the behavior is deliberate. The author gets it as a question.
 - Failed reviewers are retried one at a time.
+- A full review now runs up to eight reviewers. The two new ones use the `review` role, so a run costs more. `--depth quick` is unchanged.
 
 ## [2.0.0] - 2026-11-20
 
