@@ -22,7 +22,7 @@ branch-review is an [oh-my-pi](https://github.com/can1357/oh-my-pi) (`omp`) plug
 ## Set up
 
 ```sh
-git clone https://github.com/jbspeakr/omp-branch-review.git
+git clone https://github.com/janbrennenstuhl/omp-branch-review.git
 cd omp-branch-review
 omp plugin link .
 ```

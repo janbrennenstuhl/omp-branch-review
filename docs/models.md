@@ -4,7 +4,7 @@
 
 branch-review never names a model. Each agent names **roles**, and you decide which model serves each role. It works out of the box with the standard `omp` roles: with nothing configured, every reviewer runs on your standard `slow`, `plan` or `default` model.
 
-The main reviewers have no custom role. They use `slow`, the model you already chose for hard reasoning. Custom roles exist only for the seats that should differ from it on purpose. All of them start with `review_`, and [speckit-review](https://github.com/jbspeakr/omp-speckit-review) uses the same names for the same seats, so one config serves both skills.
+The main reviewers have no custom role. They use `slow`, the model you already chose for hard reasoning. Custom roles exist only for the seats that should differ from it on purpose. All of them start with `review_`, and [speckit-review](https://github.com/janbrennenstuhl/omp-speckit-review) uses the same names for the same seats, so one config serves both skills.
 
 ## The roles
 
@@ -53,7 +53,7 @@ Set an explicit effort on every role. A small model at its default effort can re
 
 ## Profiles
 
-Copy one into `~/.omp/agent/config.yml`. Model IDs follow the `omp` catalog. Check yours with `omp models`. The `slow` and `default` lines set omp's standard roles, which other omp work uses too. Leave them out if those models already fit. The same profiles serve [speckit-review](https://github.com/jbspeakr/omp-speckit-review), which uses `default` for claim extraction; branch-review uses it only as a fallback.
+Copy one into `~/.omp/agent/config.yml`. Model IDs follow the `omp` catalog. Check yours with `omp models`. The `slow` and `default` lines set omp's standard roles, which other omp work uses too. Leave them out if those models already fit. The same profiles serve [speckit-review](https://github.com/janbrennenstuhl/omp-speckit-review), which uses `default` for claim extraction; branch-review uses it only as a fallback.
 
 | Role | Balanced | Best results | Fastest | Budget |
 |---|---|---|---|---|

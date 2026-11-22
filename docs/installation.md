@@ -14,7 +14,7 @@ There are two parts:
 ## 1. The omp plugin
 
 ```sh
-git clone https://github.com/jbspeakr/omp-branch-review
+git clone https://github.com/janbrennenstuhl/omp-branch-review
 omp plugin link ./omp-branch-review
 ```
 
