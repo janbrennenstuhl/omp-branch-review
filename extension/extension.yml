@@ -18,7 +18,7 @@ requires:
 provides:
   commands:
     - name: speckit.branch-review.run
-      file: commands/speckit.branch-review.run.md
+      file: commands/run.md
       description: "Review the implemented feature branch with the branch-review skill"
 
 hooks:

@@ -6,6 +6,8 @@ By taking part you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Security 
 
 ## What is in this repository
 
+[AGENTS.md](AGENTS.md) has the layout and the rules in short form, for people and coding agents alike.
+
 branch-review is an [oh-my-pi](https://github.com/can1357/oh-my-pi) (`omp`) plugin. It has no build step and no runtime code. Everything is Markdown and YAML:
 
 | Path | Content |
@@ -14,14 +16,14 @@ branch-review is an [oh-my-pi](https://github.com/can1357/oh-my-pi) (`omp`) plug
 | `skills/branch-review-rubric/` | The evidence and priority rules that every reviewer loads. |
 | `skills/branch-review-fix/` | The optional fix step. |
 | `agents/br-*.md` | The six reviewers and the verifier. |
-| `spec-kit/branch-review/` | The spec-kit extension. |
+| `extension/` | The Spec Kit extension. |
 | `docs/` | User documentation. |
 
 ## Set up
 
 ```sh
-git clone https://github.com/jbspeakr/branch-review.git
-cd branch-review
+git clone https://github.com/jbspeakr/omp-branch-review.git
+cd omp-branch-review
 omp plugin link .
 ```
 
@@ -66,7 +68,7 @@ Write short, plain sentences. Update the README and the guide under `docs/` toge
 - Sign off every commit with `git commit -s`. The sign-off certifies the [Developer Certificate of Origin](https://developercertificate.org/).
 - Keep one topic per pull request.
 - Add a line to the `Unreleased` section of [CHANGELOG.md](CHANGELOG.md) for every change a user can notice.
-- Do not change version numbers. The maintainer sets them at release, in `package.json`, `spec-kit/branch-review/extension.yml`, and the README badge.
+- Do not change version numbers. The maintainer sets them at release, in `package.json`, `extension/extension.yml`, and the README badge.
 
 ## License
 

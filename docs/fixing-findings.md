@@ -60,5 +60,5 @@ Below the table: changed files, the verification that ran with its results, the 
 ## Good to know
 
 - **Simplification opportunities are optional.** They are applied only when you ask for them.
-- **Spec-kit projects:** work that is not built yet is unfinished implementation, not a defect. It is deferred to `/speckit.converge` and `/speckit.implement`. Spec, plan, and tasks are never edited to make a finding disappear.
+- **Spec Kit projects:** work that is not built yet is unfinished implementation, not a defect. It is deferred to `/speckit.converge` and `/speckit.implement`. Spec, plan, and tasks are never edited to make a finding disappear.
 - **Records:** `remediation.md` and `dispositions.json` are written to the review bundle, so you can see later what was decided and why.
