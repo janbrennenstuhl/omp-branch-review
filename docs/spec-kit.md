@@ -1,14 +1,14 @@
-# Spec-kit
+# Spec Kit
 
 [← Back to README](../README.md)
 
-In a [spec-kit](https://github.com/github/spec-kit) project, the feature's spec becomes the intent of the review. The reviewers judge the code that your branch built against what the spec, the plan, and the constitution say.
+In a [Spec Kit](https://github.com/github/spec-kit) project, the feature's spec becomes the intent of the review. The reviewers judge the code that your branch built against what the spec, the plan, and the constitution say.
 
 No setup is needed. If the repository has a `.specify/` directory, the review picks the feature up on its own.
 
 ## branch-review and `/speckit.converge`
 
-Spec-kit already has a command that compares code with the spec: `/speckit.converge`. branch-review does not compete with it. The two answer different questions, and they run one after the other.
+Spec Kit already has a command that compares code with the spec: `/speckit.converge`. branch-review does not compete with it. The two answer different questions, and they run one after the other.
 
 | | `/speckit.converge` | branch-review |
 |---|---|---|
@@ -22,10 +22,10 @@ Spec-kit already has a command that compares code with the spec: `/speckit.conve
 
 The rule that follows from this:
 
-- **Not built yet belongs to converge.** branch-review prints no conformance table, no coverage count, and no task lines for a spec-kit feature. It does not edit `tasks.md`.
+- **Not built yet belongs to converge.** branch-review prints no conformance table, no coverage count, and no task lines for a Spec Kit feature. It does not edit `tasks.md`.
 - **Built wrong belongs to the review.** Code that contradicts a requirement, a contract, or a constitution `MUST` is a finding, with the requirement ID attached.
 
-The order in a spec-kit project. Converge comes in the middle, the review at the end, before the PR:
+The order in a Spec Kit project. Converge comes in the middle, the review at the end, before the PR:
 
 ```text
 specify → plan → tasks → analyze → implement → converge → implement → branch-review → PR
@@ -76,12 +76,12 @@ The review confirms that the directory belongs to the branch. If it is ambiguous
 
 ## Run it automatically after `/speckit.implement`
 
-The package ships a spec-kit extension that offers the review as an optional `after_implement` hook:
+The package ships a Spec Kit extension that offers the review as an optional `after_implement` hook:
 
 ```sh
-specify extension add --dev /path/to/branch-review/spec-kit/branch-review
+specify extension add --dev <path to the clone>/extension
 ```
 
-After each implementation run, spec-kit then asks: *"Review the branch for defects before you open a PR? Run /speckit.converge first if remaining work is still open."* The hook is optional. Decline it after the first implementation run, when converge is still to come, and accept it after the last one. The extension requires spec-kit 0.2.0 or later. `/speckit.converge` exists since spec-kit 0.11.2.
+After each implementation run, Spec Kit then asks: *"Review the branch for defects before you open a PR? Run /speckit.converge first if remaining work is still open."* The hook is optional. Decline it after the first implementation run, when converge is still to come, and accept it after the last one. The extension requires Spec Kit 0.2.0 or later. `/speckit.converge` exists since Spec Kit 0.11.2.
 
 You can also start it yourself at any time with `/speckit.branch-review.run`. Use `--scope worktree` when the implementation run has not committed yet.

@@ -5,7 +5,7 @@
 ```mermaid
 flowchart TD
     A[Branch or PR] --> B[1 · Resolve scope<br>base, merge-base, diff]
-    B --> C[2 · Establish intent<br>spec-kit, PR body, commits]
+    B --> C[2 · Establish intent<br>Spec Kit, PR body, commits]
     C --> D[3 · Build the review bundle<br>diff, intent, rules, contracts, checks]
     D --> E1[Correctness]
     D --> E2[Spec]
@@ -23,7 +23,7 @@ flowchart TD
 ## The pipeline
 
 1. **Resolve scope.** Finds the base branch and the merge-base and reads the diff. A PR is checked out into its own worktree. A dirty checkout is snapshotted so reviewers read exactly the committed revision.
-2. **Establish intent.** What is this change meant to do? The first source that applies wins: a spec-kit feature, the PR body and linked issues, or the commits and a committed plan. Requirements are never invented from the branch name or the changed files. A missing intent is itself reported as a question.
+2. **Establish intent.** What is this change meant to do? The first source that applies wins: a Spec Kit feature, the PR body and linked issues, or the commits and a committed plan. Requirements are never invented from the branch name or the changed files. A missing intent is itself reported as a question.
 3. **Build the bundle.** The orchestrator writes the diff, the intent, the applicable project rules, the changed contracts with their callers, and the check results to one place. Project rules and architecture documents are read from the **base**, so a branch cannot rewrite the rules it is judged by.
 4. **Review.** The reviewers run in parallel, each in its own lane.
 5. **Verify.** Every candidate goes to the verifier before it can become a finding.
@@ -36,7 +36,7 @@ flowchart TD
 | **Correctness** | Bugs, failure paths, contract breaks, integration gaps. | Always |
 | **Data flow** | Follows each value the change adds or alters from every writer to every reader. Finds readers that expect another form, old data the new code mishandles, checks that guard another value than the one used, changed errors that alter what a consumer returns, and facts stored twice. | When production code changes, except `--depth quick` |
 | **Architecture** | Fit with the project's binding rules, accepted decisions, declared boundaries, and existing concepts and mechanisms. Also reports documentation and comments the change made false. | When the project documents rules or architecture, or the change alters documented behavior, except `--depth quick` |
-| **Spec** | Traces each requirement, acceptance scenario, and task to code and tests. In a spec-kit project it reports code that contradicts the spec and hands unbuilt work to `/speckit.converge`. | When the intent has requirements |
+| **Spec** | Traces each requirement, acceptance scenario, and task to code and tests. In a Spec Kit project it reports code that contradicts the spec and hands unbuilt work to `/speckit.converge`. | When the intent has requirements |
 | **Security** | Source-to-sink vulnerabilities, bypassed controls, weakened guards, secrets, unsafe dependency, CI, and shell changes. | Always, except `--depth quick` |
 | **Tests** | Missing regression protection, weak assertions, untested failure paths. | When code or tests change |
 | **Simplicity** | Code that could be deleted, shrunk, or replaced by an existing mechanism, and scope beyond the intent. | When production code is added |

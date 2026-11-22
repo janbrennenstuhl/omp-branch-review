@@ -14,4 +14,4 @@ labels: enhancement
 
 ## Notes
 
-<!-- The review is read-only and does not list unbuilt spec-kit work. Say so if your proposal touches either boundary. -->
+<!-- The review is read-only and does not list unbuilt Spec Kit work. Say so if your proposal touches either boundary. -->

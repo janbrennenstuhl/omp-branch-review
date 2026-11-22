@@ -13,7 +13,7 @@ Only the latest release gets security fixes.
 
 **Do not open a public issue.** Use GitHub's private reporting instead:
 
-[Report a vulnerability](https://github.com/jbspeakr/branch-review/security/advisories/new)
+[Report a vulnerability](https://github.com/jbspeakr/omp-branch-review/security/advisories/new)
 
 Please include:
 
@@ -37,5 +37,5 @@ branch-review reads code that it must not trust, including pull requests from fo
 ## What does not count
 
 - A wrong or a missed finding without an attacker. That is a normal bug: open an issue.
-- Vulnerabilities in `omp`, in spec-kit, or in a model provider. Report them to those projects.
+- Vulnerabilities in `omp`, in Spec Kit, or in a model provider. Report them to those projects.
 - Code that is sent to the model providers you configured. That is how the review works. See [docs/models.md](docs/models.md) for local options.

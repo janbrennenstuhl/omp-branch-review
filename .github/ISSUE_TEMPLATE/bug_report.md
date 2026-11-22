@@ -31,4 +31,4 @@ labels: bug
 - `omp --version`:
 - OS:
 - Models behind the roles (`review`, `review_alt`, `review_verify`, `review_fast`, `security`, `judge`):
-- Spec-kit project: yes / no
+- Spec Kit project: yes / no
