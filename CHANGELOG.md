@@ -23,7 +23,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A full review now runs up to eight reviewers. The two new ones use the `review` role, so a run costs more. `--depth quick` is unchanged.
 - The Spec Kit extension moved from `spec-kit/branch-review/` to `extension/`, and its command file to `commands/run.md`. Reinstall it with `specify extension add --dev <path to the clone>/extension`. The command name `/speckit.branch-review.run` stays.
 - README and docs follow the structure shared with speckit-review. New pages: `docs/installation.md` and `AGENTS.md`.
-- Links point to the `jbspeakr/omp-branch-review` repository.
+- The repository moved to the `janbrennenstuhl` organization. Links and the clone URL point to `janbrennenstuhl/omp-branch-review`. GitHub redirects the old `jbspeakr/omp-branch-review` URLs.
 
 ## [2.0.0] - 2026-11-20
 
@@ -45,5 +45,5 @@ First public release.
 - Replaces the single-skill 1.x version, which was not published.
 - The review complements `/speckit.converge`: it hands unbuilt work over instead of listing it.
 
-[Unreleased]: https://github.com/jbspeakr/omp-branch-review/compare/v2.0.0...HEAD
-[2.0.0]: https://github.com/jbspeakr/omp-branch-review/releases/tag/v2.0.0
+[Unreleased]: https://github.com/janbrennenstuhl/omp-branch-review/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/janbrennenstuhl/omp-branch-review/releases/tag/v2.0.0

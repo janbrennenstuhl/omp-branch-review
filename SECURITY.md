@@ -13,7 +13,7 @@ Only the latest release gets security fixes.
 
 **Do not open a public issue.** Use GitHub's private reporting instead:
 
-[Report a vulnerability](https://github.com/jbspeakr/omp-branch-review/security/advisories/new)
+[Report a vulnerability](https://github.com/janbrennenstuhl/omp-branch-review/security/advisories/new)
 
 Please include:
 

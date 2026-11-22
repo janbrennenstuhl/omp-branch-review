@@ -21,7 +21,7 @@ Only what survives reaches you, with a `path:line`, the evidence, and the smalle
 [Usage](docs/usage.md) ·
 [Spec Kit](docs/spec-kit.md)
 
-<sub>By [Jan Brennenstuhl](https://www.janbrennenstuhl.eu) · Sibling skill: [speckit-review](https://github.com/jbspeakr/omp-speckit-review)</sub>
+<sub>By [Jan Brennenstuhl](https://www.janbrennenstuhl.eu) · Sibling skill: [speckit-review](https://github.com/janbrennenstuhl/omp-speckit-review)</sub>
 
 </div>
 
@@ -29,7 +29,7 @@ Only what survives reaches you, with a `path:line`, the evidence, and the smalle
 
 ## Where it fits
 
-Two read-only review gates for [Spec Kit](https://github.com/github/spec-kit) on [oh-my-pi](https://github.com/can1357/oh-my-pi) (omp). [speckit-review](https://github.com/jbspeakr/omp-speckit-review) checks the plan before you build. **branch-review checks the build before you merge.**
+Two read-only review gates for [Spec Kit](https://github.com/github/spec-kit) on [oh-my-pi](https://github.com/can1357/oh-my-pi) (omp). [speckit-review](https://github.com/janbrennenstuhl/omp-speckit-review) checks the plan before you build. **branch-review checks the build before you merge.**
 
 ```mermaid
 flowchart LR
@@ -56,7 +56,7 @@ AI reviewers are cheap to run and expensive to read. Most of them bury two real 
 **1. Install the omp plugin**
 
 ```sh
-git clone https://github.com/jbspeakr/omp-branch-review
+git clone https://github.com/janbrennenstuhl/omp-branch-review
 omp plugin link ./omp-branch-review
 ```
 
@@ -209,7 +209,7 @@ No. It is an omp plugin and relies on omp's agents and model roles.
 
 ## Sibling skill
 
-**[speckit-review](https://github.com/jbspeakr/omp-speckit-review)** checks a Spec Kit feature's spec, plan and tasks against the repository they will change, before anyone writes the code. Run it after `/speckit.tasks`.
+**[speckit-review](https://github.com/janbrennenstuhl/omp-speckit-review)** checks a Spec Kit feature's spec, plan and tasks against the repository they will change, before anyone writes the code. Run it after `/speckit.tasks`.
 
 ## Contributing
 
