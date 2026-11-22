@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- New model recommendations, reasoned from the OpenRouter catalog and public benchmarks. GPT 6.2 Sol now serves `slow` and Claude Opus 5.5 serves `review_alt` and `review_verify`, the reverse of before. The profiles are now Balanced, Best results, Fastest, Budget and Local-leaning, and each one also serves speckit-review. TypeSafe Jev 1.14 is now the recommended `judge`, with Gemini Decision 1 and GPT 6 Luna Decisions as fallbacks, and the local judge is winnow:e4b through Ollaya. The guide compares all four.
 - Model roles now share one scheme with speckit-review. The main reviewers (Correctness, Spec, Data flow, Architecture) use the standard `slow` role, then `default`, so the custom `review` role is gone. `security` is renamed to `review_security`. `review_alt`, `review_verify` and `review_fast` keep their names. If you set `review` or `security` in `modelRoles`, move those models to `slow` and `review_security`.
 - A review in which `Security` did not finish can no longer end in APPROVE.
 - `br-verifier` no longer refutes a candidate on a protected subject only because the behavior is deliberate. The author gets it as a question.

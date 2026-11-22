@@ -155,19 +155,19 @@ All flags and defaults: [Usage](docs/usage.md).
 
 ## Recommended models
 
-branch-review runs on whatever your omp roles resolve to. The main lanes use your standard `slow` role, so nothing needs configuring. A good setup uses a strong reasoning model for `slow`, a **different model family** for the second opinion and the verifier, and a cheaper model for the narrow lanes:
+branch-review runs on whatever your omp roles resolve to. The main lanes use your standard `slow` role, so nothing needs configuring. A good setup uses a strong, cost-efficient reasoning model for `slow`, a **different model family** for the second opinion and the verifier, and a cheaper model for the narrow lanes:
 
 ```yaml
 # ~/.omp/agent/config.yml
 modelRoles:
-  slow: openrouter/anthropic/claude-opus-5.5:high
-  review_alt: openrouter/openai/gpt-6.2-sol:high
-  review_verify: openrouter/openai/gpt-6.2-sol:high
-  review_fast: openrouter/anthropic/claude-sonnet-5.5:medium
-  judge: openrouter/openai/gpt-6-luna-decisions
+  slow: openrouter/openai/gpt-6.2-sol:high
+  review_alt: openrouter/anthropic/claude-opus-5.5:high
+  review_verify: openrouter/anthropic/claude-opus-5.5:high
+  review_fast: openrouter/google/gemini-4-hydrogen:high
+  judge: openrouter/typesafe/jev-1.14
 ```
 
-Per-role recommendations, budget and local profiles: [Models](docs/models.md).
+Per-role reasons and the Best results, Fastest, Budget and local profiles: [Models](docs/models.md).
 
 ## Status
 
