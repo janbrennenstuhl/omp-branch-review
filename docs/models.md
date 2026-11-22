@@ -42,7 +42,7 @@ These picks are reasoned from the OpenRouter catalog and public benchmarks as of
 | `review_verify` | **Claude Opus 5.5** `:high` | GPT 6.2 Astra `:xhigh` | The verifier is one agent, so a strong model costs little here. Published cross-model studies found Claude the better checker of OpenAI output than the reverse. |
 | `review_security` | A security-tuned model, if you have one | GPT 6.2 Astra `:xhigh` | Leave it unset to reuse `slow`. Astra has the highest cyber score in the catalog data. |
 | `review_fast` | **Gemini 4 Hydrogen** `:high` | Claude Haiku 5.5 `:high` | Test gaps and simplifications are bounded searches. Hydrogen is fast and capable; Haiku is the cheapest model that still catches most bugs in review benchmarks. |
-| `judge` | **GPT 6 Luna Decisions** | winnow:34b (local) | A native decision model returns probabilities. A local model keeps diffs on your machine. |
+| `judge` | **TypeSafe Jev 1.14** | winnow:e4b (local, through Ollaya) | Jev is the best calibrated and the cheapest of the three decision models on OpenRouter. winnow:e4b keeps diffs on your machine and is almost as accurate. See [the judge role](#the-judge-role). |
 
 Two rules matter more than any single pick:
 
@@ -63,6 +63,7 @@ Copy one into `~/.omp/agent/config.yml`. Model IDs follow the `omp` catalog. Che
 | `review_fast` | Gemini 4 Hydrogen `:high` | Claude Opus 5.5 `:high` | Claude Haiku 5.5 `:medium` | Claude Haiku 5.5 `:high` |
 | `review_security` | unset | GPT 6.2 Astra `:xhigh` | unset | unset |
 | `default` | Claude Sonnet 5.5 `:medium` | Claude Opus 5.5 `:medium` | Claude Haiku 5.5 `:medium` | Claude Haiku 5.5 `:high` |
+| `judge` | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 |
 
 ### Balanced (recommended)
 
@@ -73,7 +74,7 @@ modelRoles:
   review_verify: openrouter/anthropic/claude-opus-5.5:high
   review_fast: openrouter/google/gemini-4-hydrogen:high
   default: openrouter/anthropic/claude-sonnet-5.5:medium
-  judge: openrouter/openai/gpt-6-luna-decisions
+  judge: openrouter/typesafe/jev-1.14
 ```
 
 ### Best results
@@ -88,7 +89,7 @@ modelRoles:
   review_fast: openrouter/anthropic/claude-opus-5.5:high
   review_security: openrouter/openai/gpt-6.2-astra:xhigh
   default: openrouter/anthropic/claude-opus-5.5:medium
-  judge: openrouter/openai/gpt-6-luna-decisions
+  judge: openrouter/typesafe/jev-1.14
 ```
 
 Fable 5.2 costs several times as much as Opus 5.5 per task. If that is too much, use `claude-opus-5.5:xhigh` for `slow`. Gemini 4 Carbon is at an introductory price that is reported to double in December 2026.
@@ -104,7 +105,7 @@ modelRoles:
   review_verify: openrouter/anthropic/claude-opus-5.5:medium
   review_fast: openrouter/anthropic/claude-haiku-5.5:medium
   default: openrouter/anthropic/claude-haiku-5.5:medium
-  judge: openrouter/openai/gpt-6-luna-decisions
+  judge: openrouter/typesafe/jev-1.14
 ```
 
 ### Budget
@@ -118,20 +119,20 @@ modelRoles:
   review_verify: openrouter/openai/gpt-6.2-sol:high
   review_fast: openrouter/anthropic/claude-haiku-5.5:high
   default: openrouter/anthropic/claude-haiku-5.5:high
-  judge: ollama/winnow:34b
+  judge: openrouter/typesafe/jev-1.14   # about $0.07 per 1,000 decisions
 ```
 
 ### Local-leaning
 
-Keeps the cheap, high-volume work on your machine. winnow:34b serves the judge and the narrow lanes. The reviewers return structured output and use file tools, so try a local model on `review_fast` first and check `candidates/` in the bundle before you rely on it. Keep the main lanes and the verifier on a frontier model.
+Keeps the judge on your machine. winnow:e4b is a decision model, not a chat model: it answers typed questions and cannot run a reviewer, which needs file tools and long context. Keep every reviewer lane on a frontier model, and save on `review_fast` with Haiku. Replace `<local-provider>` with the name of your Ollaya provider in omp.
 
 ```yaml
 modelRoles:
   slow: openrouter/openai/gpt-6.2-sol:high
   review_alt: openrouter/anthropic/claude-opus-5.5:high
   review_verify: openrouter/anthropic/claude-opus-5.5:high
-  review_fast: ollama/winnow:34b
-  judge: ollama/winnow:34b
+  review_fast: openrouter/anthropic/claude-haiku-5.5:high
+  judge: <local-provider>/winnow:e4b
 ```
 
 ### Pin a single agent
@@ -163,30 +164,40 @@ omp models --kind judge
 
 ```yaml
 modelRoles:
-  judge: openrouter/openai/gpt-6-luna-decisions   # remote, native probabilities
-  # judge: openrouter/typesafe/jev-1.14           # remote, native probabilities
-  # judge: ollama/winnow:34b                      # local chat model, prompted, one-hot answers
+  judge: openrouter/typesafe/jev-1.14                 # remote, best calibrated, cheapest
+  # judge: openrouter/google/gemini-decision-1        # remote, well calibrated, slowest
+  # judge: openrouter/openai/gpt-6-luna-decisions     # remote, fastest, overconfident
+  # judge: <local-provider>/winnow:e4b                # local through Ollaya, needs a GPU
 retry:
   fallbackChains:
-    judge: ["openrouter/typesafe/jev-1.14"]
+    judge: ["openrouter/google/gemini-decision-1", "openrouter/openai/gpt-6-luna-decisions"]
 judgment:
   attemptTimeoutMs: 10000   # default 3000; applies to native judges with a fallback
 ```
 
 Things to know:
 
-- **Native judges fall back only to native judges.** A failed native judge never falls through to a prompted chat model or a local model. Do not plan a local model as the fallback of a remote one.
-- **Local and prompted judges give one-hot answers**, not probabilities. The questions carry an explicit `unsure` label for that reason, so a local judge works fine.
-- **Local judges are slower.** The review sends one batch with concurrency 4 and a 3-minute budget. What has not settled by then counts as `unsure`.
+- **Native judges fall back only to native judges.** A failed native judge never falls through to a prompted chat model.
+- **Calibration matters more than accuracy here.** The judge's probabilities decide which merge proposals and routing hints the orchestrator trusts. A judge that says 100% when it is wrong skips the check that would catch it.
+- **A local judge is slower without a GPU.** The review sends one batch with concurrency 4 and a 3-minute budget. What has not settled by then counts as `unsure`. With a local judge, leave `retry.fallbackChains.judge` empty, so `attemptTimeoutMs` does not cut its answers short.
+- **winnow:e4b has an 8,192-token context.** One duplicate pair or one file's triage state fits; the orchestrator already caps the state at 6,000 characters for this reason.
 - **With no `judge` role set**, `omp` uses TypeSafe Jev when credentialed, then `tiny`, `smol`, `default`.
 
-### Native or local?
+### Which judge?
 
-| | GPT 6 Luna Decisions | winnow:34b |
-|---|---|---|
-| Answers | Probabilities | One-hot |
-| Speed on 100+ files | Fast | Bounded by your hardware |
-| Diffs leave your machine | Yes | No |
-| Cost | Per call | Free |
+All four return probabilities, not one-hot answers. The numbers come from public reports, not from runs of this skill.
 
-Choose the native judge for speed on big changes. Choose the local one when diffs must stay local for this step. Note that the reviewers still send code to their own models.
+| | TypeSafe Jev 1.14 | Gemini Decision 1 | GPT 6 Luna Decisions | winnow:e4b |
+|---|---|---|---|---|
+| Where | OpenRouter | OpenRouter | OpenRouter | Local, through Ollaya |
+| Price | $0.042/M input | $0.10/M input | $0.10/M input, output free | Free |
+| Cost per 1,000 decisions | $0.071 | $0.110 | $0.099 | Your hardware |
+| Median latency | 262 ms | 637 ms | 118 ms | 113 ms on an RTX 5090, about 4 s on a CPU |
+| Calibration (ECE, lower is better) | 0.057 | 0.136 | 0.242 | 0.020 to 0.071 |
+| Context | 262K | 262K | 1.05M | 8K |
+| Diffs leave your machine | Yes | Yes | Yes | No |
+| Watch out for | — | Safety filters return HTTP 400 on some content; probabilities clamped to 0.01–0.99 | Rounds to 100% on most yes/no answers, and is wrong on some of them | Needs a GPU for large changes |
+
+Choose Jev for the remote judge: it is the best calibrated, the cheapest, and the most accurate at routing (95% against 81% for Luna Decisions in LiteLLM's benchmark). Gemini Decision 1 is the better calibrated fallback. Jev is cheap enough for the Budget profile too. Luna Decisions is the fastest, but on BoolQ it gave 100% on 287 of 396 answers and was wrong on 17 of them. Choose winnow:e4b when diffs must stay local for this step and you have a GPU. Its scores are close to Jev's (0.724 against 0.738 on a typed-decision set, and 80.5% against 85.7% for Jev 1.13 on JevBench), but no independent study has checked them yet. Do not use winnow:12b: its calibration is much worse (ECE 0.141). Note that the reviewers still send code to their own models.
+
+Sources: [OpenRouter model endpoints](https://openrouter.ai/api/v1/models/typesafe/jev-1.14/endpoints), [vikawork calibration study](https://github.com/vikawork/decision-models-calibration) (latency, cost, BoolQ), [Orden, Zenodo](https://doi.org/10.5281/zenodo.24243016) (ECE on math items), [LiteLLM decisions benchmark](https://docs.litellm.ai/docs/decisions/benchmark), [Ollaya bench for winnow:e4b](https://bench.ollaya.dev/models/winnow:e4b), [winnow on Ollaya](https://ollaya.dev/library/winnow).

@@ -12,7 +12,7 @@ Use it for bulk classification that you would otherwise do by reading. It never 
 
 ## Load rules
 
-The role may resolve to a remote decision model (TypeSafe Jev, OpenAI Luna Decisions), to a small local model, or to a prompted chat model. Write every batch so that the weakest of these can serve it.
+The role may resolve to a remote decision model (TypeSafe Jev, Gemini Decision 1, OpenAI Luna Decisions), to a local decision model such as winnow:e4b, or to a prompted chat model. Write every batch so that the weakest of these can serve it.
 
 - **One batch per use.** One `judge_batch` call, never a loop of `judge()`. At most two batches per review.
 - **`concurrency=4`, `retries=1`.** A local model serves few requests at once. Do not raise it.

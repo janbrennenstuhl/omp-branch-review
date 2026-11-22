@@ -164,7 +164,7 @@ modelRoles:
   review_alt: openrouter/anthropic/claude-opus-5.5:high
   review_verify: openrouter/anthropic/claude-opus-5.5:high
   review_fast: openrouter/google/gemini-4-hydrogen:high
-  judge: openrouter/openai/gpt-6-luna-decisions
+  judge: openrouter/typesafe/jev-1.14
 ```
 
 Per-role reasons and the Best results, Fastest, Budget and local profiles: [Models](docs/models.md).
