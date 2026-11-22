@@ -49,7 +49,7 @@ For each candidate, in this order:
    - `pre_existing`: real, but not caused, worsened, or exposed by this branch.
    - `unproven`: neither proven nor disproven by reading the code. Name the missing fact.
 
-Protected subjects: memory safety, concurrency, data loss or corruption, authentication and authorization, injection, public API contracts, secrets, and cryptography. For a candidate on one of these, `refuted` needs cited code that disproves it. Without that, the verdict is `unproven`, never `refuted`. For all other subjects, a candidate you cannot reproduce from the code is `unproven` as well, and absence of disproof never makes a candidate `confirmed`.
+Protected subjects: memory safety, concurrency, data loss or corruption, authentication and authorization, injection, public API contracts, secrets, and cryptography. For a candidate on one of these, `refuted` needs cited code that disproves it. Without that, the verdict is `unproven`, never `refuted`. A comment or intent bullet that shows the behavior is deliberate does not refute a candidate on a protected subject when the candidate names a concrete input with an unsafe outcome. Return `unproven` and cite the statement of intent, so that the author gets the question. For all other subjects, a candidate you cannot reproduce from the code is `unproven` as well, and absence of disproof never makes a candidate `confirmed`.
 
 Rules:
 

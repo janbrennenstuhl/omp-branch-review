@@ -1,6 +1,6 @@
 # omp-branch-review: agent context
 
-This repository is an oh-my-pi (omp) plugin: three skills and seven omp agent
+This repository is an oh-my-pi (omp) plugin: three skills and nine omp agent
 definitions. It also holds a Spec Kit extension that triggers the review.
 Read `README.md` for what it does and `docs/how-it-works.md` for how.
 
@@ -12,7 +12,7 @@ Read `README.md` for what it does and `docs/how-it-works.md` for how.
 | `skills/branch-review/` | The orchestrator skill and its `references/` | Keep `SKILL.md` short; detail belongs in `references/` |
 | `skills/branch-review-rubric/` | Evidence and priority rules for every reviewer | The single place for these rules |
 | `skills/branch-review-fix/` | The optional fix step | The only part that edits code |
-| `agents/br-*.md` | The six reviewers and the verifier | Read-only. Roles, not models |
+| `agents/br-*.md` | The eight reviewers and the verifier | Read-only. Roles, not models |
 | `extension/` | Spec Kit extension: `extension.yml`, `commands/run.md` | The hook stays optional |
 | `README.md`, `docs/` | User documentation | Written for users. Contributor notes go in `CONTRIBUTING.md` and here |
 

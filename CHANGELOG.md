@@ -6,8 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- `br-dataflow`, a new reviewer. It follows each value the change adds or alters from every writer to every reader. It reports readers that expect another form, old data that the new code mishandles, checks that guard another value than the one used, changed errors that alter what a consumer returns, and facts stored twice.
+- `br-architecture`, a new reviewer. It checks the change against the project's binding rules, accepted decisions, declared boundaries, and existing concepts and mechanisms, and reports documentation and comments the change made false. `br-correctness` no longer judges architectural fit.
+- `br-correctness` reads the branch history first and probes inputs that almost match a new condition.
+- `br-security` reports weakened lint rules, scanner rules, guard tests, and shared redaction or validation helpers.
+
 ### Changed
 
+- A review in which `Security` did not finish can no longer end in APPROVE.
+- `br-verifier` no longer refutes a candidate on a protected subject only because the behavior is deliberate. The author gets it as a question.
+- Failed reviewers are retried one at a time.
+- A full review now runs up to eight reviewers. The two new ones use the `review` role, so a run costs more. `--depth quick` is unchanged.
 - The Spec Kit extension moved from `spec-kit/branch-review/` to `extension/`, and its command file to `commands/run.md`. Reinstall it with `specify extension add --dev <path to the clone>/extension`. The command name `/speckit.branch-review.run` stays.
 - README and docs follow the structure shared with speckit-review. New pages: `docs/installation.md` and `AGENTS.md`.
 - Links point to the `jbspeakr/omp-branch-review` repository.

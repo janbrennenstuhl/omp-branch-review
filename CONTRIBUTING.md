@@ -15,7 +15,7 @@ branch-review is an [oh-my-pi](https://github.com/can1357/oh-my-pi) (`omp`) plug
 | `skills/branch-review/` | The orchestrator skill and its references. |
 | `skills/branch-review-rubric/` | The evidence and priority rules that every reviewer loads. |
 | `skills/branch-review-fix/` | The optional fix step. |
-| `agents/br-*.md` | The six reviewers and the verifier. |
+| `agents/br-*.md` | The eight reviewers and the verifier. |
 | `extension/` | The Spec Kit extension. |
 | `docs/` | User documentation. |
 

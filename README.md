@@ -5,7 +5,7 @@
   <img alt="branch-review: A review panel for your branch, before a human ever opens the PR." src=".github/assets/banner-light.png" width="100%">
 </picture>
 
-Six specialist reviewers read your change in parallel. An independent verifier tries to refute every claim.<br>
+Eight specialist reviewers read your change in parallel. An independent verifier tries to refute every claim.<br>
 Only what survives reaches you, with a `path:line`, the evidence, and the smallest fix.
 
 [![version](https://img.shields.io/badge/version-2.0.0-a5435a?style=flat-square&labelColor=212529)](CHANGELOG.md)
@@ -111,7 +111,7 @@ Nine of the eleven candidates did not survive verification. You never see them, 
 
 | | |
 |---|---|
-| **Six specialist reviewers** | Correctness, spec, security, tests, simplicity, and a context-free second opinion from a different model family. |
+| **Eight specialist reviewers** | Correctness, data flow, architecture, spec, security, tests, simplicity, and a context-free second opinion from a different model family. |
 | **Adversarial verification** | An independent verifier confirms, refutes, or marks each candidate as pre-existing before anything is reported. |
 | **Spec Kit aware** | Uses spec, plan, contracts, and constitution as the intent. Reports code that contradicts them. Complements `/speckit.converge` and does not replace it. |
 | **Real check results** | Runs the test, build, and lint commands your project already documents. Tells failures your branch caused from ones that were there before. |
@@ -125,7 +125,7 @@ Nine of the eleven candidates did not survive verification. You never see them, 
 flowchart LR
     A[Branch or PR] --> B[Scope and intent]
     B --> C[Project checks]
-    C --> D{{Six reviewers<br>in parallel}}
+    C --> D{{Eight reviewers<br>in parallel}}
     D --> E[Deduplicate]
     E --> F{{Verifier<br>tries to refute}}
     F --> G[Report and verdict]
