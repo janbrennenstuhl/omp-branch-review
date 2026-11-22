@@ -22,7 +22,10 @@ Read `README.md` for what it does and `docs/how-it-works.md` for how.
    runs commands, or reaches the network.
 2. **Roles, not models.** Agents use `@role` selectors and end every chain
    with a standard omp role. Only the user docs name models, as
-   recommendations.
+   recommendations. The main reviewers use the standard `slow` role. A
+   custom role is only for a seat that differs on purpose, is named
+   `review_<seat>`, and keeps the same name and meaning as in
+   omp-speckit-review.
 3. **Evidence rules live in one place:** `skills/branch-review-rubric/SKILL.md`.
 4. **The boundary to `/speckit.converge` stays.** The review does not list
    unbuilt work and does not write `tasks.md`.
