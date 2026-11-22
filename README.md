@@ -155,12 +155,12 @@ All flags and defaults: [Usage](docs/usage.md).
 
 ## Recommended models
 
-branch-review runs on whatever your omp roles resolve to. A good setup uses a strong reasoning model for the main lanes, a **different model family** for the second opinion and the verifier, and a cheaper model for the narrow lanes:
+branch-review runs on whatever your omp roles resolve to. The main lanes use your standard `slow` role, so nothing needs configuring. A good setup uses a strong reasoning model for `slow`, a **different model family** for the second opinion and the verifier, and a cheaper model for the narrow lanes:
 
 ```yaml
 # ~/.omp/agent/config.yml
 modelRoles:
-  review: openrouter/anthropic/claude-opus-5.5:high
+  slow: openrouter/anthropic/claude-opus-5.5:high
   review_alt: openrouter/openai/gpt-6.2-sol:high
   review_verify: openrouter/openai/gpt-6.2-sol:high
   review_fast: openrouter/anthropic/claude-sonnet-5.5:medium

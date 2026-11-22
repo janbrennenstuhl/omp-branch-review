@@ -2,7 +2,7 @@
 name: br-security
 description: "Branch review: source-to-sink vulnerabilities, broken or bypassed controls, secrets, unsafe dependency, CI, and shell changes introduced by a change set. Read-only."
 tools: read, find, grep, glob, lsp, ast_grep
-model: ["@security", "@review", "@slow"]
+model: ["@review_security", "@slow", "@default"]
 structured: true
 autoloadSkills: [branch-review-rubric]
 output:

@@ -2,18 +2,20 @@
 
 [← Back to README](../README.md)
 
-branch-review never names a model. Each agent names **roles**, and you decide which model serves each role. It works out of the box with the standard `omp` roles. The dedicated review roles below are optional, and they are where the quality comes from.
+branch-review never names a model. Each agent names **roles**, and you decide which model serves each role. It works out of the box with the standard `omp` roles: with nothing configured, every reviewer runs on your standard `slow`, `plan` or `default` model.
+
+The main reviewers have no custom role. They use `slow`, the model you already chose for hard reasoning. Custom roles exist only for the seats that should differ from it on purpose. All of them start with `review_`, and [speckit-review](https://github.com/jbspeakr/omp-speckit-review) uses the same names for the same seats, so one config serves both skills.
 
 ## The roles
 
 | Role | Used by | What the job needs |
 |---|---|---|
-| `review` | Correctness, Spec, Data flow, Architecture | The deepest reasoning you accept for review cost. Traces callers, contracts, and requirements across files. |
-| `security` | Security | A model tuned or approved for vulnerability work. Falls back to `review`. |
-| `review_alt` | Fresh eyes | A model from a **different family** than `review`. It sees only the diff and the code, to catch what the main reviewers share as a blind spot. |
+| `slow` (standard) | Correctness, Spec, Data flow, Architecture | The deepest reasoning you accept for review cost. Traces callers, contracts, and requirements across files. |
+| `review_alt` | Fresh eyes | A model from a **different family** than `slow`. It sees only the diff and the code, to catch what the main reviewers share as a blind spot. |
 | `review_verify` | Verifier | Skeptical, precise reading. This model decides which candidates survive, so it sets the precision of the whole review. |
 | `review_fast` | Tests, Simplicity | A cheaper model. Both lanes are narrow and well bounded. |
-| `judge` | Orchestrator, large changes only | Fast bulk classification. No tools, no file access. See [the judge role](#the-judge-role). |
+| `review_security` | Security | A model tuned or approved for vulnerability work. Falls back to `slow`. |
+| `judge` (standard) | Orchestrator, large changes only | Fast bulk classification. No tools, no file access. See [the judge role](#the-judge-role). |
 
 ### Fallbacks
 
@@ -21,13 +23,13 @@ A role that is not configured is skipped, and the next entry applies.
 
 | Agent | Resolution order |
 |---|---|
-| Correctness, Spec, Data flow, Architecture | `review` → `slow` |
-| Security | `security` → `review` → `slow` |
+| Correctness, Spec, Data flow, Architecture | `slow` → `default` |
+| Security | `review_security` → `slow` → `default` |
 | Fresh eyes | `review_alt` → `default` |
 | Verifier | `review_verify` → `plan` → `slow` |
 | Tests, Simplicity | `review_fast` → `default` |
 
-If your `default` role is a small, fast model, set at least `review_alt` and `review_fast`. Otherwise three of the eight reviewers run on it.
+If your `default` role is a small, fast model, set at least `slow`, `review_alt` and `review_fast`. Otherwise most of the reviewers run on it.
 
 ## Recommended models
 
@@ -35,27 +37,27 @@ These are starting points, reasoned from what each role needs. They are not benc
 
 | Role | First choice | Alternative | Why |
 |---|---|---|---|
-| `review` | **Claude Opus 5.5** `:high` | GPT 6.2 Sol `:high` | The four main lanes need long, multi-file reasoning. This is where the strongest model pays off most. |
-| `review_alt` | **GPT 6.2 Sol** `:high` | Claude Opus 5.5, if `review` is Sol | Only the family difference matters. Pick the strongest model from the family that `review` is *not*. |
-| `review_verify` | **GPT 6.2 Sol** `:high` | Claude Opus 5.5 `:high` | A verifier from another family than `review` does not share the reviewer's mistakes. Most candidates come from the `review` lanes. |
-| `security` | A security-tuned model, if you have one | Claude Opus 5.5 `:high` | Leave it unset to reuse `review`. |
+| `slow` | **Claude Opus 5.5** `:high` | GPT 6.2 Sol `:high` | The four main lanes need long, multi-file reasoning. This is where the strongest model pays off most. |
+| `review_alt` | **GPT 6.2 Sol** `:high` | Claude Opus 5.5, if `slow` is Sol | Only the family difference matters. Pick the strongest model from the family that `slow` is *not*. |
+| `review_verify` | **GPT 6.2 Sol** `:high` | Claude Opus 5.5 `:high` | A verifier from another family than `slow` does not share the reviewer's mistakes. Most candidates come from the main lanes. |
+| `review_security` | A security-tuned model, if you have one | Claude Opus 5.5 `:high` | Leave it unset to reuse `slow`. |
 | `review_fast` | **Claude Sonnet 5.5** `:medium` | GPT 6 Luna `:medium` | Test gaps and simplifications are bounded searches. Sonnet is the safer choice, Luna the cheaper one. |
 | `judge` | **GPT 6 Luna Decisions** | winnow:34b (local) | A native decision model returns probabilities. A local model keeps diffs on your machine. |
 
 Two rules matter more than any single pick:
 
-1. **Use two families.** `review` and `review_alt` must differ. Making `review_verify` differ from `review` as well is the cheapest way to raise precision.
+1. **Use two families.** `slow` and `review_alt` must differ. Making `review_verify` differ from `slow` as well is the cheapest way to raise precision.
 2. **Do not save on the verifier.** A weak verifier either waves false positives through or drops real findings. Save on `review_fast` instead.
 
 ## Profiles
 
-Copy one into `~/.omp/agent/config.yml`. Model IDs follow the `omp` catalog. Check yours with `omp models`.
+Copy one into `~/.omp/agent/config.yml`. Model IDs follow the `omp` catalog. Check yours with `omp models`. The `slow` line sets omp's standard role, which other omp work uses too. Leave it out if your `slow` model is already the one you want for review.
 
 ### Balanced (recommended)
 
 ```yaml
 modelRoles:
-  review: openrouter/anthropic/claude-opus-5.5:high
+  slow: openrouter/anthropic/claude-opus-5.5:high
   review_alt: openrouter/openai/gpt-6.2-sol:high
   review_verify: openrouter/openai/gpt-6.2-sol:high
   review_fast: openrouter/anthropic/claude-sonnet-5.5:medium
@@ -68,7 +70,7 @@ Sonnet carries the main lanes, Luna the narrow ones. The verifier stays strong.
 
 ```yaml
 modelRoles:
-  review: openrouter/anthropic/claude-sonnet-5.5:high
+  slow: openrouter/anthropic/claude-sonnet-5.5:high
   review_alt: openrouter/openai/gpt-6-luna:high
   review_verify: openrouter/openai/gpt-6.2-sol:medium
   review_fast: openrouter/openai/gpt-6-luna:medium
@@ -81,8 +83,8 @@ For security-sensitive or high-risk changes. Opus on every lane, Sol as the outs
 
 ```yaml
 modelRoles:
-  review: openrouter/anthropic/claude-opus-5.5:xhigh
-  security: openrouter/anthropic/claude-opus-5.5:xhigh
+  slow: openrouter/anthropic/claude-opus-5.5:xhigh
+  review_security: openrouter/anthropic/claude-opus-5.5:xhigh
   review_alt: openrouter/openai/gpt-6.2-sol:xhigh
   review_verify: openrouter/openai/gpt-6.2-sol:xhigh
   review_fast: openrouter/anthropic/claude-opus-5.5:medium
@@ -95,7 +97,7 @@ Keeps the cheap, high-volume work on your machine. winnow:34b serves the judge a
 
 ```yaml
 modelRoles:
-  review: openrouter/anthropic/claude-opus-5.5:high
+  slow: openrouter/anthropic/claude-opus-5.5:high
   review_alt: openrouter/openai/gpt-6.2-sol:high
   review_verify: openrouter/openai/gpt-6.2-sol:high
   review_fast: ollama/winnow:34b

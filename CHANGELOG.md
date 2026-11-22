@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Model roles now share one scheme with speckit-review. The main reviewers (Correctness, Spec, Data flow, Architecture) use the standard `slow` role, then `default`, so the custom `review` role is gone. `security` is renamed to `review_security`. `review_alt`, `review_verify` and `review_fast` keep their names. If you set `review` or `security` in `modelRoles`, move those models to `slow` and `review_security`.
 - A review in which `Security` did not finish can no longer end in APPROVE.
 - `br-verifier` no longer refutes a candidate on a protected subject only because the behavior is deliberate. The author gets it as a question.
 - Failed reviewers are retried one at a time.

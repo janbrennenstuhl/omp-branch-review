@@ -2,7 +2,7 @@
 name: br-spec
 description: "Branch review: traces each requirement, acceptance scenario, and task of the stated intent or spec-kit feature to code and tests. Read-only."
 tools: read, find, grep, glob, lsp, ast_grep, bash
-model: ["@review", "@slow"]
+model: ["@slow", "@default"]
 structured: true
 autoloadSkills: [branch-review-rubric]
 output:
