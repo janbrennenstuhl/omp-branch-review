@@ -72,7 +72,7 @@ A green suite proves only what its tests assert. The report never says a behavio
 
 **Header.** Scope, the intent source, the verdict, which reviewers ran on which models, how many candidates survived verification, and the check results.
 
-**Findings.** Each one starts with an ID (`F1`, `F2`, ...) that you can quote, pass to the fix step, or give feedback on. Each one carries a priority, a lens, a confidence value, the `path:line` where the fix belongs, and the reviewers that found it.
+**Findings.** Each one starts with an ID (`F1`, `F2`, ...) that you can quote or pass to the fix step. Each one carries a priority, a lens, a confidence value, the `path:line` where the fix belongs, and the reviewers that found it.
 
 | Priority | Meaning |
 |---|---|
@@ -115,8 +115,6 @@ Every review writes its inputs and results to `local://branch-review/<short-head
 | `checks.md`, `checks/` | Check results and full logs. |
 | `diff.patch`, `files.txt` | The reviewed diff. |
 | `candidates/` | Raw output of each reviewer. |
-| `remediation.md`, `dispositions.json` | Written by [branch-review-fix](fixing-findings.md): the plan and the decision per finding. |
-| `feedback.json` | Written by [branch-review-feedback](feedback.md): your verdict per finding. |
 
 Open `findings.json` when you want to know why something was *not* reported. Pass the bundle path to [branch-review-fix](fixing-findings.md) to act on the findings.
 

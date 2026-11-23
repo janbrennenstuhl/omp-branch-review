@@ -8,7 +8,7 @@ There are two parts:
 
 | Part | What it gives you | Install |
 |---|---|---|
-| **omp plugin** | The `branch-review`, `branch-review-fix`, and `branch-review-feedback` skills and the reviewer agents | Once per user |
+| **omp plugin** | The `branch-review` and `branch-review-fix` skills and the reviewer agents | Once per user |
 | **Spec Kit extension** | A `/speckit.branch-review.run` command and an optional hook after `/speckit.implement` | Once per project, optional |
 
 ## 1. The omp plugin

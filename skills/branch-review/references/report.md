@@ -66,4 +66,4 @@ Fix: `/skill:branch-review-fix local://branch-review/<short-head>/ F1 F2` (or no
 - Empty sections read `No verified findings.` or `No verified simplification opportunities.`
 - Simplification tags are only `delete`, `stdlib`, `native`, `yagni`, or `shrink`. Keep correctness, security, performance, testing, validation, and accessibility concerns out of that section.
 - No praise, no scores beyond the coverage count, no generic action plans, no list of dropped suspicions. Dropped candidates are in `findings.json`.
-- End with the bundle path, so the reader can open `findings.json`. When the report has findings or simplification opportunities, add the fix command with the IDs of the P0 and P1 findings filled in, or of all findings when there is none above P2. Then add the feedback command: `/skill:branch-review-feedback local://branch-review/<short-head>/ F<n> <label>: <note>`.
+- End with the bundle path, so the reader can open `findings.json`. When the report has findings or simplification opportunities, add the fix command with the IDs of the P0 and P1 findings filled in, or of all findings when there is none above P2.

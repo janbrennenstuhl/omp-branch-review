@@ -20,7 +20,7 @@ One of:
 - **Pasted findings** from any source. Treat them as unverified.
 - **No argument**: use the bundle of the last `branch-review` run in this session.
 
-**Selection.** After the bundle path, or alone for the last review of the session, the user may name report IDs: `F1 F3 S2`, a range `F1-F4`, a short form `<short-head>/F2`, or `--skip F2 F5`. Match them against `report_id` in `findings.json`.
+**Selection.** After the bundle, the user may name report IDs: `F1 F3 S2`, a range `F1-F4`, a short form `<short-head>/F2`, or `--skip F2 F5`. Match them against `report_id` in `findings.json`.
 
 - With IDs: take only those items. Named `S` items count as a request for those simplifications.
 - With `--skip`: take every reported finding except those.

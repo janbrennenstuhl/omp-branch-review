@@ -193,4 +193,4 @@ Read `skill://branch-review/references/report.md` and print the report in that f
 
 ## 7. Finish
 
-Print the report and the bundle path. If the report has findings and `--fix` is set, read `skill://branch-review-fix` and follow it with the bundle path. The report is complete and printed before any edit. Without `--fix`, name `/skill:branch-review-fix <bundle path> [F<n> ...]` as the next step, and `/skill:branch-review-feedback <bundle path>` for feedback on single findings. In PR mode, include `WT` so the maintainer can inspect or remove it. Remove every snapshot worktree you created with `git worktree remove`. Leave the user's working tree exactly as found.
+Print the report and the bundle path. If the report has findings and `--fix` is set, read `skill://branch-review-fix` and follow it with the bundle path. The report is complete and printed before any edit. Without `--fix`, name `/skill:branch-review-fix <bundle path> [F<n> ...]` as the next step. In PR mode, include `WT` so the maintainer can inspect or remove it. Remove every snapshot worktree you created with `git worktree remove`. Leave the user's working tree exactly as found.
