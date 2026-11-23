@@ -13,7 +13,7 @@ Two standard omp roles carry the review:
 - **`default` is the workhorse.** Most reviewers run on it. It must be good at reading code, and cheap enough to run many times per review. Recommended: GPT 6.2 Sol at `:medium`.
 - **`slow` is the exception.** Only the seats where one mistake decides what you read use it. It may be expensive, because it runs rarely. Recommended: Claude Opus 5.5 at `:high`.
 
-In branch-review, `slow` serves two of nine agents: the **verifier**, which decides which candidates survive and so sets the precision of the whole review, and **security**, where a missed finding costs the most. Everything else runs on `default` or on a cheaper or different model.
+In branch-review, `slow` serves two of nine agents: the **verifier**, which decides which candidates survive and so sets the precision of the whole review, and **security**, where a missed finding costs the most. The config sets `review_verify` and `review_security` to the same model as `slow`, so these two seats stay on it even if you change `slow` for other omp work. Everything else runs on `default` or on a cheaper or different model.
 
 The two recommended models come from two families. That is on purpose: the verifier checks the work of the main reviewers, and a checker from another family does not share their blind spots.
 
@@ -25,8 +25,8 @@ The two recommended models come from two families. That is on purpose: the verif
 | `slow` (standard) | Verifier, Security | The strongest judgment you have. Used only where one wrong call changes the result. | Claude Opus 5.5 `:high` |
 | `review_alt` | Fresh eyes | A model from a **different family** than `default`. It sees only the diff and the code, to catch what the main reviewers share as a blind spot. | Claude Sonnet 5.5 `:high` |
 | `review_fast` | Tests, Simplicity | A cheaper model. Both lanes are narrow and well bounded. | Gemini 4 Hydrogen `:high` |
-| `review_verify` | Verifier | Optional. Moves the verifier off `slow`, for example to test another checker. | unset |
-| `review_security` | Security | Optional. Moves security off `slow`, for example to a security-tuned model, or down to save cost. | unset |
+| `review_verify` | Verifier | The model that decides which candidates survive. Set it to your `slow` model, so the gate stays fixed when you change `slow` for other omp work. | Claude Opus 5.5 `:high` |
+| `review_security` | Security | The model for the lane where a miss costs the most. Set it to your `slow` model, or to a security-tuned model. | Claude Opus 5.5 `:high` |
 | `judge` (standard) | Orchestrator, large changes only | Fast bulk classification. No tools, no file access. See [the judge role](#the-judge-role). | TypeSafe Jev 1.14 |
 
 Why these picks:
@@ -34,6 +34,7 @@ Why these picks:
 - **`default`: GPT 6.2 Sol `:medium`.** Four reviewers run on this role, so it carries most of the cost. On public review benchmarks GPT 6.1 Sol is level with Opus 5.5 (89% against 90% of bugs caught on CodePanel) with fewer false alarms, and Sol costs about a tenth as much per agentic task. `:medium` keeps the four lanes fast. Raise it to `:high` before you move a lane to `slow`.
 - **`slow`: Claude Opus 5.5 `:high`.** Published cross-model studies found Claude the better checker of OpenAI output than the reverse. The verifier is one agent, and security is one more, so a strong model costs little here.
 - **`review_alt`: Claude Sonnet 5.5 `:high`.** Only the family difference from `default` matters. Sonnet reads code well at half the price of Opus, so the second opinion does not become a second `slow` seat.
+- **`review_verify` and `review_security`: Claude Opus 5.5 `:high`, the same as `slow`.** Without them both seats fall back to `slow` and get the same model. Set them anyway: `slow` is a global omp role, and setting the two seats keeps the review's gate fixed when you change `slow` for other work. The config then also says what every seat runs on.
 - **`review_fast`: Gemini 4 Hydrogen `:high`.** Test gaps and simplifications are bounded searches. Hydrogen is fast and capable. Claude Haiku 5.5 `:high` is the cheapest model that still catches most bugs in review benchmarks.
 
 These picks are reasoned from the OpenRouter catalog and public benchmarks as of November 2026: Artificial Analysis, Terminal-Bench 4.1, and the code review boards CodePanel, CodeReviewBench and cross-review. **No pairing has been measured on this skill.** Adjust them to your budget and to what you see in `findings.json`.
@@ -61,13 +62,15 @@ The main reviewers list `slow` after `default` only because omp reads a lone `@d
 # Check the exact model IDs with `omp models`.
 modelRoles:
   default: openrouter/openai/gpt-6.2-sol:medium         # workhorse
-  slow: openrouter/anthropic/claude-opus-5.5:high       # verifier and security only
-  review_alt: openrouter/anthropic/claude-sonnet-5.5:high
-  review_fast: openrouter/google/gemini-4-hydrogen:high
+  slow: openrouter/anthropic/claude-opus-5.5:high       # the exception
+  review_verify: openrouter/anthropic/claude-opus-5.5:high    # verifier, same as slow
+  review_security: openrouter/anthropic/claude-opus-5.5:high  # security, same as slow
+  review_alt: openrouter/anthropic/claude-sonnet-5.5:high     # fresh eyes, other family
+  review_fast: openrouter/google/gemini-4-hydrogen:high       # tests, simplicity
   judge: openrouter/typesafe/jev-1.14
 ```
 
-`default` and `slow` are omp's standard roles, so they change other omp work too. This scheme suits that: everyday work runs on the workhorse, and `slow` stays for hard calls. If you want different models for the review only, pin single agents (see [Pin a single agent](#pin-a-single-agent)).
+Every role is set, so each seat runs on the model you see here and nothing depends on a fallback. `default` and `slow` are omp's standard roles, so they change other omp work too. This scheme suits that: everyday work runs on the workhorse, and `slow` stays for hard calls. If you want different models for the review only, pin single agents (see [Pin a single agent](#pin-a-single-agent)).
 
 Three rules matter more than any single pick:
 
@@ -79,7 +82,7 @@ Set an explicit effort on every role. A small model at its default effort can re
 
 ## Variations
 
-Every variation keeps the scheme. It changes efforts and the cheap seats first, and touches `slow` last.
+Every variation keeps the scheme. It changes efforts and the cheap seats first, and touches the `slow` seats last. Each one sets every role.
 
 | Role | Recommended | High stakes | Fastest | Budget |
 |---|---|---|---|---|
@@ -87,7 +90,8 @@ Every variation keeps the scheme. It changes efforts and the cheap seats first, 
 | `slow` | Claude Opus 5.5 `:high` | Claude Opus 5.5 `:xhigh` | Claude Opus 5.5 `:medium` | Claude Opus 5.5 `:high` |
 | `review_alt` | Claude Sonnet 5.5 `:high` | Gemini 4 Carbon `:high` | Claude Sonnet 5.5 `:medium` | Gemini 4 Hydrogen `:medium` |
 | `review_fast` | Gemini 4 Hydrogen `:high` | GPT 6.2 Sol `:high` | Claude Haiku 5.5 `:medium` | Claude Haiku 5.5 `:high` |
-| `review_security` | unset | GPT 6.2 Astra `:xhigh` | unset | GPT 6.2 Sol `:high` |
+| `review_verify` | Claude Opus 5.5 `:high` | Claude Opus 5.5 `:xhigh` | Claude Opus 5.5 `:medium` | Claude Opus 5.5 `:high` |
+| `review_security` | Claude Opus 5.5 `:high` | GPT 6.2 Astra `:xhigh` | Claude Opus 5.5 `:medium` | GPT 6.2 Sol `:high` |
 | `judge` | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 |
 
 ### High stakes
@@ -98,13 +102,14 @@ For security-sensitive or high-risk changes, when cost and a long wait are accep
 modelRoles:
   default: openrouter/openai/gpt-6.2-sol:high
   slow: openrouter/anthropic/claude-opus-5.5:xhigh
+  review_verify: openrouter/anthropic/claude-opus-5.5:xhigh
+  review_security: openrouter/openai/gpt-6.2-astra:xhigh
   review_alt: openrouter/google/gemini-4-carbon:high
   review_fast: openrouter/openai/gpt-6.2-sol:high
-  review_security: openrouter/openai/gpt-6.2-astra:xhigh
   judge: openrouter/typesafe/jev-1.14
 ```
 
-Astra has the highest cyber score in the catalog data. With `review_security` set, the verifier is the only `slow` seat. Gemini 4 Carbon is at an introductory price that is reported to double in December 2026. Claude Fable 5.2 `:high` is a stronger `slow`, at several times the cost of Opus 5.5 per task.
+Astra has the highest cyber score in the catalog data. Security moves off Opus here, so the verifier is the only seat on the `slow` model. Gemini 4 Carbon is at an introductory price that is reported to double in December 2026. Claude Fable 5.2 `:high` is a stronger `slow`, at several times the cost of Opus 5.5 per task.
 
 ### Fastest
 
@@ -114,6 +119,8 @@ For review inside an edit loop. The reviewers run in parallel, so the wait is th
 modelRoles:
   default: openrouter/openai/gpt-6.2-sol:low
   slow: openrouter/anthropic/claude-opus-5.5:medium
+  review_verify: openrouter/anthropic/claude-opus-5.5:medium
+  review_security: openrouter/anthropic/claude-opus-5.5:medium
   review_alt: openrouter/anthropic/claude-sonnet-5.5:medium
   review_fast: openrouter/anthropic/claude-haiku-5.5:medium
   judge: openrouter/typesafe/jev-1.14
@@ -121,15 +128,16 @@ modelRoles:
 
 ### Budget
 
-The lowest spend that still keeps a second family and a strong verifier. The savings come from the high-volume seats, not from `slow`: the verifier is one agent, and a weak verifier costs more in wrong findings than it saves. Security moves to the workhorse at higher effort, so the verifier is the only `slow` seat.
+The lowest spend that still keeps a second family and a strong verifier. The savings come from the high-volume seats, not from `slow`: the verifier is one agent, and a weak verifier costs more in wrong findings than it saves. Security moves to the workhorse at higher effort, so the verifier is the only seat on the `slow` model.
 
 ```yaml
 modelRoles:
   default: openrouter/openai/gpt-6.2-sol:medium
   slow: openrouter/anthropic/claude-opus-5.5:high
+  review_verify: openrouter/anthropic/claude-opus-5.5:high
+  review_security: openrouter/openai/gpt-6.2-sol:high
   review_alt: openrouter/google/gemini-4-hydrogen:medium
   review_fast: openrouter/anthropic/claude-haiku-5.5:high
-  review_security: openrouter/openai/gpt-6.2-sol:high
   judge: openrouter/typesafe/jev-1.14   # about $0.07 per 1,000 decisions
 ```
 
@@ -139,6 +147,12 @@ Keeps the judge on your machine. winnow:e4b is a decision model, not a chat mode
 
 ```yaml
 modelRoles:
+  default: openrouter/openai/gpt-6.2-sol:medium
+  slow: openrouter/anthropic/claude-opus-5.5:high
+  review_verify: openrouter/anthropic/claude-opus-5.5:high
+  review_security: openrouter/anthropic/claude-opus-5.5:high
+  review_alt: openrouter/anthropic/claude-sonnet-5.5:high
+  review_fast: openrouter/google/gemini-4-hydrogen:high
   judge: <local-provider>/winnow:e4b
 retry:
   fallbackChains:
@@ -147,7 +161,35 @@ retry:
 
 ### One provider only
 
-Keep the split between workhorse and exception inside one provider. With OpenAI only: `default` GPT 6.2 Sol `:medium`, `slow` GPT 6.2 Astra `:high`, `review_alt` GPT 6.2 Astra `:medium`. With Anthropic only: `default` Claude Sonnet 5.5 `:medium`, `slow` Claude Opus 5.5 `:high`, `review_alt` Claude Opus 5.5 `:medium`. You still get a second independent read, but not a second family. The report says so.
+Keep the split between workhorse and exception inside one provider. You still get a second independent read, but not a second family. The report says so.
+
+OpenAI only:
+
+```yaml
+modelRoles:
+  default: openrouter/openai/gpt-6.2-sol:medium
+  slow: openrouter/openai/gpt-6.2-astra:high
+  review_verify: openrouter/openai/gpt-6.2-astra:high
+  review_security: openrouter/openai/gpt-6.2-astra:high
+  review_alt: openrouter/openai/gpt-6.2-astra:medium
+  review_fast: openrouter/openai/gpt-6.2-sol:low
+  judge: openrouter/typesafe/jev-1.14
+```
+
+Anthropic only:
+
+```yaml
+modelRoles:
+  default: openrouter/anthropic/claude-sonnet-5.5:medium
+  slow: openrouter/anthropic/claude-opus-5.5:high
+  review_verify: openrouter/anthropic/claude-opus-5.5:high
+  review_security: openrouter/anthropic/claude-opus-5.5:high
+  review_alt: openrouter/anthropic/claude-opus-5.5:medium
+  review_fast: openrouter/anthropic/claude-haiku-5.5:high
+  judge: openrouter/typesafe/jev-1.14
+```
+
+Both keep Jev as the judge. OpenAI's own decision model, GPT 6 Luna Decisions, is the worst calibrated of the judges (see [Which judge?](#which-judge)). For a judge that stays on your machine, see [Local judge](#local-judge).
 
 ### Pin a single agent
 
