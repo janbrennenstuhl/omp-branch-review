@@ -51,6 +51,7 @@ All arguments are optional:
 - `--depth quick`: `br-correctness`, `br-tests`, and `br-simplicity` only, and you verify the candidates yourself.
 - `--checks` / `--no-checks`: run or skip the project's test, build, and lint commands. Default: on in branch mode, off in PR mode, never for fork PRs.
 - `--no-judge`: do not use the `judge` role for triage.
+- `--show-dropped`: list every candidate that is not a finding under **Not reported**, not only the P0–P2 drops (`references/report.md`).
 - `--fix` (branch mode only): after the report, continue with the `branch-review-fix` skill on this review's bundle. The review itself stays read-only.
 
 ## 1. Resolve scope
@@ -172,7 +173,7 @@ Every reviewer output is a candidate, not a finding.
 
 A deliberate design can still break an established architectural contract. Keep such a concern with evidence and a concrete question. Do not use test-gap confidence as confidence that the behavior is broken.
 
-Write `findings.json` to the bundle directory: every candidate with its sources, verifier verdict, and final state (`reported`, or `dropped` with the reason). A reported item also carries `report_id`, the `F<n>` or `S<n>` it has in the report (`references/report.md`), and `merged_ids`, the candidate IDs folded into it. Number the report first, then write the file, so the two always agree. The report never lists dropped items. The file exists so that the review can be audited and evaluated.
+Write `findings.json` to the bundle directory: every candidate with its sources, verifier verdict, and final state (`reported`, or `dropped` with the reason). A reported item also carries `report_id`, the `F<n>` or `S<n>` it has in the report (`references/report.md`), and `merged_ids`, the candidate IDs folded into it. Number the report first, then write the file, so the two always agree. Every dropped item also keeps its reviewer's priority, location, and one-line claim, and a `drop_reason`: `refuted`, `pre_existing`, `unproven`, `duplicate` (with `merged_into`), `low_confidence`, `style`, `no_location`, or `converge_handoff`. The report's **Not reported** section is built from these fields. The file exists so that the review can be audited and evaluated.
 
 Priorities:
 
@@ -195,4 +196,6 @@ Every finding starts with its ID `F1`, `F2`, ..., and every simplification oppor
 
 ## 7. Finish
 
-Print the report. It ends with the `Bundle:` and `Fix:` lines from `references/report.md`, with the IDs filled in. If the report has findings and `--fix` is set, read `skill://branch-review-fix` and follow it with the bundle path. The report is complete and printed before any edit. Without `--fix`, the `Fix:` line is the next step. Do not print a separate next-step line without IDs. In PR mode, include `WT` so the maintainer can inspect or remove it. Remove every snapshot worktree you created with `git worktree remove`. Leave the user's working tree exactly as found.
+Resolve the bundle's directory on disk: read `local://` once. Its listing names the session's `Root:` directory. The bundle is `<Root>/branch-review/<short-head>/`. Never guess the root from the session ID or `TMPDIR`. If the listing has no `Root:` line, print `on disk: unknown` on the `Bundle:` line.
+
+Write the final report to `report.md` in the bundle, then print it. It ends with the `Bundle:`, `Report:`, `Audit:`, and `Fix:` lines from `references/report.md`, with the IDs filled in. If the report has findings and `--fix` is set, read `skill://branch-review-fix` and follow it with the bundle path. The report is complete and printed before any edit. Without `--fix`, the `Fix:` line is the next step. Do not print a separate next-step line without IDs. In PR mode, include `WT` so the maintainer can inspect or remove it. Remove every snapshot worktree you created with `git worktree remove`. Leave the user's working tree exactly as found.

@@ -43,7 +43,13 @@ net: -26 lines possible.
 ### Coverage gaps
 - Security did not finish after one retry. Security was not reviewed.
 
-Bundle: `local://branch-review/<short-head>/`
+### Not reported
+14 candidates were not reported: 3 refuted, 2 pre-existing, 1 unproven, 6 merged as duplicates, 2 below 0.7 confidence.
+- `Correctness-3` · P1 | `path/to/file:88` | pre-existing: the retry loop never resets `attempt`. The same code is on the merge-base.
+- `Security-1` · P1 | `path/to/file:12` | refuted: the token is validated in `auth.go:40` before this call.
+
+Bundle: [local://branch-review/<short-head>/](local://branch-review/<short-head>/) · on disk: `<absolute bundle path>`
+Report: [report.md](local://branch-review/<short-head>/report.md) · Audit: [findings.json](local://branch-review/<short-head>/findings.json)
 Fix: `/skill:branch-review-fix local://branch-review/<short-head>/ F1 F2` (or no IDs for all findings)
 ```
 
@@ -65,5 +71,13 @@ Fix: `/skill:branch-review-fix local://branch-review/<short-head>/ F1 F2` (or no
 - For a mixed branch, split **Findings** into named subsections: the primary feature first, then each material adjacent change. Label the verdict as branch-wide and say which subsection drives it. Group simplification opportunities the same way when they span more than one change.
 - Empty sections read `No verified findings.` or `No verified simplification opportunities.`
 - Simplification tags are only `delete`, `stdlib`, `native`, `yagni`, or `shrink`. Keep correctness, security, performance, testing, validation, and accessibility concerns out of that section.
-- No praise, no scores beyond the coverage count, no generic action plans, no list of dropped suspicions. Dropped candidates are in `findings.json`.
-- End with the bundle path, so the reader can open `findings.json`. When the report has findings or simplification opportunities, add the fix command with the IDs of the P0 and P1 findings filled in, or of all findings when there is none above P2.
+- No praise, no scores beyond the coverage count, no generic action plans.
+- **Not reported** shows what the verification removed, so the reader can see the filter at work. It always appears when at least one candidate was not reported, and is omitted otherwise.
+  - The first line counts every candidate that is not a finding, by reason: `refuted`, `pre-existing`, `unproven`, `merged as duplicates`, `below 0.7 confidence`, `style`, `no location`, `out of scope` (spec-kit hand-off).
+  - Then one line per P0–P2 candidate that was dropped as `refuted`, `pre-existing`, or `unproven`, most severe first, at most ten. Each line carries the candidate ID, the original priority, the location, the reason, and one sentence: what the reviewer claimed and why it was dropped. Duplicates, low-confidence, style, and location-less items are only counted.
+  - With `--show-dropped`, list every candidate that is not a finding, without the cap, duplicates included with the ID they were merged into.
+  - These items have candidate IDs, never `F` or `S` IDs. They never change the verdict, and `branch-review-fix` does not act on them unless the user pastes one.
+  - A pre-existing defect is real but not this branch's. Say so in its line, so the reader can decide to file it.
+- **Links.** omp turns Markdown links to `local://` into clickable file links in terminals that support hyperlinks. Inline code is never linked. So write every `local://` reference that a reader may want to open as a Markdown link, `[label](local://…)`, and keep the copyable commands (`Fix:`) in inline code.
+- End with the `Bundle:`, `Report:`, and `Audit:` lines. The `Bundle:` line carries the `local://` link and the bundle's absolute directory on disk (SKILL.md, step 7). The disk path works outside omp, in another omp session, and for tools such as the eval harness. `local://` resolves only in the session that wrote it.
+- When the report has findings or simplification opportunities, add the fix command with the IDs of the P0 and P1 findings filled in, or of all findings when there is none above P2.
