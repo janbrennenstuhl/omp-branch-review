@@ -89,7 +89,7 @@ Every variation keeps the scheme. It changes efforts and the cheap seats first, 
 | `default` | GPT 6.2 Sol `:medium` | GPT 6.2 Sol `:high` | GPT 6.2 Sol `:low` | GPT 6.2 Sol `:medium` |
 | `slow` | Claude Opus 5.5 `:high` | Claude Opus 5.5 `:xhigh` | Claude Opus 5.5 `:medium` | Claude Opus 5.5 `:high` |
 | `review_alt` | Claude Sonnet 5.5 `:high` | Gemini 4 Carbon `:high` | Claude Sonnet 5.5 `:medium` | Gemini 4 Hydrogen `:medium` |
-| `review_fast` | Gemini 4 Hydrogen `:high` | GPT 6.2 Sol `:high` | Claude Haiku 5.5 `:medium` | Claude Haiku 5.5 `:high` |
+| `review_fast` | Gemini 4 Hydrogen `:high` | Claude Sonnet 5.5 `:medium` | Claude Haiku 5.5 `:medium` | Claude Haiku 5.5 `:high` |
 | `review_verify` | Claude Opus 5.5 `:high` | Claude Opus 5.5 `:xhigh` | Claude Opus 5.5 `:medium` | Claude Opus 5.5 `:high` |
 | `review_security` | Claude Opus 5.5 `:high` | GPT 6.2 Astra `:xhigh` | Claude Opus 5.5 `:medium` | GPT 6.2 Sol `:high` |
 | `judge` | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 |
@@ -105,11 +105,11 @@ modelRoles:
   review_verify: openrouter/anthropic/claude-opus-5.5:xhigh
   review_security: openrouter/openai/gpt-6.2-astra:xhigh
   review_alt: openrouter/google/gemini-4-carbon:high
-  review_fast: openrouter/openai/gpt-6.2-sol:high
+  review_fast: openrouter/anthropic/claude-sonnet-5.5:medium
   judge: openrouter/typesafe/jev-1.14
 ```
 
-Astra has the highest cyber score in the catalog data. Security moves off Opus here, so the verifier is the only seat on the `slow` model. Gemini 4 Carbon is at an introductory price that is reported to double in December 2026. Claude Fable 5.2 `:high` is a stronger `slow`, at several times the cost of Opus 5.5 per task.
+Tests and Simplicity get Sonnet 5.5 `:medium`: the same price as Sol, but another family, and `:medium` is enough for bounded searches. Astra has the highest cyber score in the catalog data. Security moves off Opus here, so the verifier is the only seat on the `slow` model. Gemini 4 Carbon is at an introductory price that is reported to double in December 2026. Claude Fable 5.2 `:high` is a stronger `slow`, at several times the cost of Opus 5.5 per task.
 
 ### Fastest
 
