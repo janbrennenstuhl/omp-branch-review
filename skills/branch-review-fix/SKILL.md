@@ -16,9 +16,18 @@ You address review findings. A finding is a claim with evidence, not an order. Y
 
 One of:
 
-- **A review bundle path**: `local://branch-review/<short-head>/` in the session that ran the review, or the bundle's directory on disk, which the report prints on its `Bundle:` line. `local://` resolves only in its own session, so in a new session use the disk path. Read `findings.json` and take every item with the state `reported`. These were already verified by `br-verifier`. Read `intent.md` and `rules.md` from the same bundle. If the bundle no longer exists, ask for the pasted report.
+- **A review**, named by its short head (`4f2a91c`, or `4f2a91c+local`), by a saved bundle directory, or by a `local://branch-review/<short-head>/` path. Resolve it as in **Find the bundle** below.
 - **Pasted findings** from any source. Treat them as unverified.
-- **No argument**: use the bundle of the last `branch-review` run in this session.
+- **No argument**: find the bundle as below.
+
+**Find the bundle.** This step usually runs in a new omp session, so never assume the review ran in this one. The review saves its bundle under `STORE`: the output of `git rev-parse --path-format=absolute --git-common-dir`, then `/branch-review`. Every worktree of the repository shares it.
+
+1. A short head: take `STORE/<short-head>/`. If no directory matches exactly, take the one directory whose name starts with it. If several match, list them and ask.
+2. A directory path: use it as given. A `local://` path works only in the session that wrote it. If it does not resolve, look for `STORE/<short-head>/` with the head from the path.
+3. No argument: read `run.json` in every directory of `STORE`. Keep those whose `head` is `HEAD` or an ancestor of it (`git merge-base --is-ancestor`). Prefer those whose `branch` is the current branch. Take the newest by `created_at`. If two candidates are equally good, list them with branch, head, date, and verdict, and ask.
+4. Nothing found: list what `STORE` holds and ask for a short head, a path, or the pasted report.
+
+State which bundle you use: its short head, branch, date, and path. Read `findings.json` and take every item with the state `reported`. These were already verified by `br-verifier`. Read `intent.md` and `rules.md` from the same bundle. The saved copy has no `diff.patch`. Recreate the reviewed diff from `merge_base` and `head` in `run.json` when you need it.
 
 **Selection.** After the bundle, the user may name report IDs: `F1 F3 S2`, a range `F1-F4`, a short form `<short-head>/F2`, or `--skip F2 F5`. Match them against `report_id` in `findings.json`.
 

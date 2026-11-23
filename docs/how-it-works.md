@@ -70,7 +70,7 @@ The review is read-only by design.
 
 | It never | Instead |
 |---|---|
-| Edits, stages, commits, pushes, rebases, or merges | Its only writes are the review bundle and temporary worktrees, which it removes. |
+| Edits, stages, commits, pushes, rebases, or merges | Its only writes are the review bundle, its saved copy under `.git/branch-review/` (which Git does not track), and temporary worktrees, which it removes. |
 | Comments, approves, or requests changes on GitHub | The report is local text. |
 | Installs dependencies or uses the network for checks | A check that needs them is recorded as `not run`. |
 | Runs code from fork PRs | Checks are skipped for forks, and the report says so. |

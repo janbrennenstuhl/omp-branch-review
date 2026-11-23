@@ -30,5 +30,5 @@ Pass any user input through as extra arguments of the skill.
 Print the report unchanged. Then, depending on its verdict:
 
 - The report has the finding **Feature is not converged**: say that `/speckit.converge` and then `/speckit.implement` come first, and that the review should run again afterwards. Do not append tasks to `tasks.md` yourself.
-- **REQUEST CHANGES** or **DISCUSS** with other findings: offer the `branch-review-fix` skill with the bundle path that the report prints. Edit files only after the user agrees.
+- **REQUEST CHANGES** or **DISCUSS** with other findings: offer the `branch-review-fix` command that the report prints on its `Fix:` line. Edit files only after the user agrees.
 - **APPROVE**: say that the branch is ready for the user's merge or PR step.

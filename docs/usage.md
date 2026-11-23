@@ -109,30 +109,36 @@ A green suite proves only what its tests assert. The report never says a behavio
 
 ## The review bundle
 
-Every review writes its inputs and results to `local://branch-review/<short-head>/`. The report ends with three lines:
+Every review writes its inputs and results to `local://branch-review/<short-head>/`, omp's scratch space for the session. When it finishes, it saves the files the fix step needs to `.git/branch-review/<short-head>/` in your repository. The report ends with these lines:
 
 ```text
-Bundle: local://branch-review/4f2a91c/ · on disk: `/home/you/.omp/agent/sessions/…/local/branch-review/4f2a91c/`
+Bundle: local://branch-review/4f2a91c/ · saved: `/home/you/src/app/.git/branch-review/4f2a91c/`
 Report: report.md · Audit: findings.json
-Fix: `/skill:branch-review-fix local://branch-review/4f2a91c/ F1 F2`
+Fix: `/skill:branch-review-fix 4f2a91c F1 F2`
 ```
 
-`local://` is omp's session scratch space. It is not a path your file manager or editor knows. There are three ways to open the files:
+**Two places, two lifetimes.**
 
-- **Click.** The `local://` names are links. In a terminal with hyperlink support, Ctrl+click or Cmd+click opens the file or directory.
-- **Inside omp.** `/local branch-review/4f2a91c/findings.json` opens a file in `$EDITOR`. `/local` alone, or Alt+G, shows a picker. `/copy local` copies the session's `local://` directory.
-- **Outside omp.** Use the `on disk:` path. It also works in a later omp session, where `local://` points to that session's own scratch space.
+- `local://` holds everything, the diff and each reviewer's raw output included. It belongs to one omp session. `/clear` and `omp --resume` keep it. A new session gets its own, empty `local://`.
+- The saved copy holds `report.md`, `findings.json`, `intent.md`, `rules.md`, `checks.md`, and `run.json`. Git never tracks its own directory, so the copy does not appear in `git status`, and every worktree of the repository shares it. The review keeps the 20 newest copies. Delete `.git/branch-review/` at any time to remove them all.
+
+**Opening the files.**
+
+- **Click.** `Report:` and `Audit:` are links. In a terminal with hyperlink support, Ctrl+click or Cmd+click opens them.
+- **Inside omp.** `/local branch-review/4f2a91c/findings.json` opens a `local://` file in `$EDITOR`. `/local` alone, or Alt+G, shows a picker.
+- **Outside omp.** Use the `saved:` path.
 
 | File | Content |
 |---|---|
 | `report.md` | The report as printed. |
+| `run.json` | Saved copy only: repository, branch, head, base, merge-base, and time of the review. The fix step uses it to find the review. |
 | `findings.json` | Every candidate with its sources, the verifier's verdict, and whether it was reported or dropped, with the reason. Reported items carry their report ID as `report_id`. |
 | `intent.md` | The goal the change was judged against, as numbered requirements. |
 | `checks.md`, `checks/` | Check results and full logs. |
 | `diff.patch`, `files.txt` | The reviewed diff. |
 | `candidates/` | Raw output of each reviewer. |
 
-Open `findings.json` for the full reasoning behind every item under **Not reported**. Pass the bundle path to [branch-review-fix](fixing-findings.md) to act on the findings.
+Open `findings.json` for the full reasoning behind every item under **Not reported**. Run the `Fix:` command, in this session or a new one, to act on the findings with [branch-review-fix](fixing-findings.md).
 
 ## Small and large changes
 

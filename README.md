@@ -148,7 +148,7 @@ More: [How it works](docs/how-it-works.md), including the safety guarantees.
 /skill:branch-review --scope worktree     # include uncommitted changes
 /skill:branch-review --depth quick        # three reviewers, faster and cheaper
 /skill:branch-review --fix                # review, then continue into the fix step
-/skill:branch-review-fix                  # fix the findings of the last review
+/skill:branch-review-fix                  # fix the findings of the last review, also in a new session
 ```
 
 All flags and defaults: [Usage](docs/usage.md).
