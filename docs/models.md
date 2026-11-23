@@ -96,7 +96,7 @@ Every variation keeps the scheme. It changes efforts and the cheap seats first, 
 
 ### High stakes
 
-For security-sensitive or high-risk changes, when cost and a long wait are acceptable. The workhorse reasons deeper, the verifier gets more effort, and the second opinion and security each come from another family, so four models check the change.
+For security-sensitive or high-risk changes, when cost and a long wait are acceptable. The workhorse reasons deeper, the verifier gets more effort, and the second opinion, security and the narrow lanes each get another model, so five models from three families check the change.
 
 ```yaml
 modelRoles:
