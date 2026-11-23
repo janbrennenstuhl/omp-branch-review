@@ -82,7 +82,7 @@ State the mode, branch or PR, `HEAD`, `BASE`, `MB`, file count, changed line cou
 
 ### Trivial scope
 
-For docs, comments, generated files, formatting, or typo changes with no behavioral, operational, security, or structural impact: inspect the files and write the report yourself. Skip dispatch. Changes to configuration, CI/CD, infrastructure, access policies, secrets handling, and agent or tooling instructions (`.omp/`, `.claude/`, `.agents/`, `.specify/`, `AGENTS.md`) are never trivial.
+For docs, comments, generated files, formatting, or typo changes with no behavioral, operational, security, or structural impact: inspect the files and write the report yourself, in the format of `references/report.md`, with finding IDs. Skip dispatch. Changes to configuration, CI/CD, infrastructure, access policies, secrets handling, and agent or tooling instructions (`.omp/`, `.claude/`, `.agents/`, `.specify/`, `AGENTS.md`) are never trivial.
 
 ## 2. Establish the intent
 
@@ -189,7 +189,9 @@ Verdict:
 
 ## 6. Report
 
-Read `skill://branch-review/references/report.md` and print the report in that format.
+Read `skill://branch-review/references/report.md` and print the report in that format. Do not write the report from memory of an earlier format.
+
+Every finding starts with its ID `F1`, `F2`, ..., and every simplification opportunity with `S1`, `S2`, ..., numbered in report order. A report without these IDs is incomplete: the fix step and later references depend on them. The IDs match `report_id` in `findings.json`.
 
 ## 7. Finish
 
