@@ -72,7 +72,7 @@ A green suite proves only what its tests assert. The report never says a behavio
 
 **Header.** Scope, the intent source, the verdict, which reviewers ran on which models, how many candidates survived verification, and the check results.
 
-**Findings.** Each one carries a priority, a lens, a confidence value, the `path:line` where the fix belongs, and the reviewers that found it.
+**Findings.** Each one starts with an ID (`F1`, `F2`, ...) that you can quote, pass to the fix step, or give feedback on. Each one carries a priority, a lens, a confidence value, the `path:line` where the fix belongs, and the reviewers that found it.
 
 | Priority | Meaning |
 |---|---|
@@ -92,7 +92,7 @@ A green suite proves only what its tests assert. The report never says a behavio
 
 **Requirement coverage.** Appears when the intent has requirement IDs, for example acceptance criteria in a linked issue. It does not appear for a Spec Kit feature: there the gap inventory belongs to `/speckit.converge`. See [Spec Kit](spec-kit.md).
 
-**Simplification opportunities.** Code that could be deleted, shrunk, or replaced by the standard library or an existing mechanism. Optional work that never changes the verdict.
+**Simplification opportunities.** Numbered `S1`, `S2`, .... Code that could be deleted, shrunk, or replaced by the standard library or an existing mechanism. Optional work that never changes the verdict.
 
 **Coverage gaps.** Appears only when something was not reviewed: a reviewer failed, a check could not run, or a check also fails on the base.
 
@@ -110,7 +110,7 @@ Every review writes its inputs and results to `local://branch-review/<short-head
 
 | File | Content |
 |---|---|
-| `findings.json` | Every candidate with its sources, the verifier's verdict, and whether it was reported or dropped, with the reason. |
+| `findings.json` | Every candidate with its sources, the verifier's verdict, and whether it was reported or dropped, with the reason. Reported items carry their report ID as `report_id`. |
 | `intent.md` | The goal the change was judged against, as numbered requirements. |
 | `checks.md`, `checks/` | Check results and full logs. |
 | `diff.patch`, `files.txt` | The reviewed diff. |

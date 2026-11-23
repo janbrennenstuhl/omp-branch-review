@@ -94,13 +94,13 @@ A local report with one verdict: **APPROVE**, **DISCUSS**, or **REQUEST CHANGES*
 **Checks:** `go build ./...` pass, `go test ./...` fail (2 of 31)
 
 ### Findings
-- P1 | correctness | confidence: 0.85 | `internal/auth/refresh.go:88` | FR-003 | sources: Spec, FreshEyes
+- **F1** · P1 | correctness | confidence: 0.85 | `internal/auth/refresh.go:88` | FR-003 | sources: Spec, FreshEyes
   **Problem:** Expired refresh tokens are accepted.
   **Evidence:** `Refresh` reads `tok.ExpiresAt` but never compares it. No test sends an expired token.
   **Smallest fix:** Return `ErrTokenExpired` when `tok.ExpiresAt` is before `now`.
 
 ### Simplification opportunities
-- `internal/auth/query.go:42` | `stdlib`: 27-line parser. Use `url.ParseQuery` instead.
+- **S1** · `internal/auth/query.go:42` | `stdlib`: 27-line parser. Use `url.ParseQuery` instead.
 
 net: -26 lines possible.
 ```
