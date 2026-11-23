@@ -10,18 +10,18 @@ The review is read-only. `branch-review-fix` is the separate step that acts on i
 ## Start it
 
 ```text
-/skill:branch-review-fix                                   # the last review of this session
-/skill:branch-review-fix local://branch-review/4f2a91c/    # a specific review bundle
-/skill:branch-review-fix local://branch-review/4f2a91c/ F1 F3 S2   # only these findings
-/skill:branch-review-fix local://branch-review/4f2a91c/ --skip F2  # all findings except F2
-/skill:branch-review-fix ~/.omp/agent/sessions/…/local/branch-review/4f2a91c/  # a bundle from an earlier session, by its disk path
-/skill:branch-review-fix <pasted findings>                 # findings from any reviewer
+/skill:branch-review-fix                       # the newest review of this branch
+/skill:branch-review-fix 4f2a91c               # the review of commit 4f2a91c
+/skill:branch-review-fix 4f2a91c F1 F3 S2      # only these findings
+/skill:branch-review-fix 4f2a91c --skip F2     # all findings except F2
+/skill:branch-review-fix <directory>           # a bundle directory, saved or local://
+/skill:branch-review-fix <pasted findings>     # findings from any reviewer
 /skill:branch-review --fix                                 # review, then fix, in one go
 ```
 
 Every finding in the report has an ID: `F1`, `F2`, ... for findings and `S1`, `S2`, ... for simplification opportunities. The report ends with the fix command for its P0 and P1 findings, ready to copy. An ID that does not exist in the bundle stops the run with the list of valid IDs.
 
-`local://` resolves only in the omp session that ran the review. In a new session, pass the `on disk:` path from the report's `Bundle:` line instead.
+**Run it in a new session.** A review of a large change can fill most of the context window, so start the fix step in a fresh omp session. The review saved its bundle under `.git/branch-review/`, so the fix step finds it from any session and any worktree of the repository. Without an argument it takes the newest review of the current branch whose commit is `HEAD` or an ancestor of it. If two reviews fit equally well, it asks. To stay in the same session, `/clear` first. That empties the context and keeps the session's `local://`.
 
 Pasted findings from a human or another tool work too. They are treated as unverified and checked first.
 

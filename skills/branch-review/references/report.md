@@ -48,9 +48,9 @@ net: -26 lines possible.
 - `Correctness-3` · P1 | `path/to/file:88` | pre-existing: the retry loop never resets `attempt`. The same code is on the merge-base.
 - `Security-1` · P1 | `path/to/file:12` | refuted: the token is validated in `auth.go:40` before this call.
 
-Bundle: [local://branch-review/<short-head>/](local://branch-review/<short-head>/) · on disk: `<absolute bundle path>`
-Report: [report.md](local://branch-review/<short-head>/report.md) · Audit: [findings.json](local://branch-review/<short-head>/findings.json)
-Fix: `/skill:branch-review-fix local://branch-review/<short-head>/ F1 F2` (or no IDs for all findings)
+Bundle: [local://branch-review/<short-head>/](local://branch-review/<short-head>/) · saved: `<SAVED>`
+Report: [report.md](<SAVED>report.md) · Audit: [findings.json](<SAVED>findings.json)
+Fix: `/skill:branch-review-fix <short-head> F1 F2` (or no IDs for all findings, in any session)
 ```
 
 ## Rules
@@ -78,6 +78,7 @@ Fix: `/skill:branch-review-fix local://branch-review/<short-head>/ F1 F2` (or no
   - With `--show-dropped`, list every candidate that is not a finding, without the cap, duplicates included with the ID they were merged into.
   - These items have candidate IDs, never `F` or `S` IDs. They never change the verdict, and `branch-review-fix` does not act on them unless the user pastes one.
   - A pre-existing defect is real but not this branch's. Say so in its line, so the reader can decide to file it.
-- **Links.** omp turns Markdown links to `local://` into clickable file links in terminals that support hyperlinks. Inline code is never linked. So write every `local://` reference that a reader may want to open as a Markdown link, `[label](local://…)`, and keep the copyable commands (`Fix:`) in inline code.
-- End with the `Bundle:`, `Report:`, and `Audit:` lines. The `Bundle:` line carries the `local://` link and the bundle's absolute directory on disk (SKILL.md, step 7). The disk path works outside omp, in another omp session, and for tools such as the eval harness. `local://` resolves only in the session that wrote it.
+- **Links.** omp turns Markdown links to `local://` and to absolute paths into clickable file links in terminals that support hyperlinks. Inline code is never linked. So write every file reference that a reader may want to open as a Markdown link, and keep the copyable commands (`Fix:`) and the `saved:` path in inline code. Put a path with spaces in angle brackets: `[report.md](</a b/report.md>)`.
+- End with the `Bundle:`, `Report:`, and `Audit:` lines. `local://` resolves only in the session that wrote it and holds the full bundle, the diff and the raw reviewer output included. `<SAVED>` is the saved copy under the repository's Git directory (SKILL.md, step 7). It works in every session, outside omp, and for tools such as the eval harness, so `Report:` and `Audit:` link to it. If the copy failed, link to `local://` and say why on the `Bundle:` line.
+- The `Fix:` command names the review by its short head, not by a `local://` path, so that it works in a new session. With `--scope worktree`, use `<short-head>+local`.
 - When the report has findings or simplification opportunities, add the fix command with the IDs of the P0 and P1 findings filled in, or of all findings when there is none above P2.
