@@ -82,7 +82,7 @@ State the mode, branch or PR, `HEAD`, `BASE`, `MB`, file count, changed line cou
 
 ### Trivial scope
 
-For docs, comments, generated files, formatting, or typo changes with no behavioral, operational, security, or structural impact: inspect the files and write the report yourself. Skip dispatch. Changes to configuration, CI/CD, infrastructure, access policies, secrets handling, and agent or tooling instructions (`.omp/`, `.claude/`, `.agents/`, `.specify/`, `AGENTS.md`) are never trivial.
+For docs, comments, generated files, formatting, or typo changes with no behavioral, operational, security, or structural impact: inspect the files and write the report yourself, in the format of `references/report.md`, with finding IDs. Skip dispatch. Changes to configuration, CI/CD, infrastructure, access policies, secrets handling, and agent or tooling instructions (`.omp/`, `.claude/`, `.agents/`, `.specify/`, `AGENTS.md`) are never trivial.
 
 ## 2. Establish the intent
 
@@ -189,8 +189,10 @@ Verdict:
 
 ## 6. Report
 
-Read `skill://branch-review/references/report.md` and print the report in that format.
+Read `skill://branch-review/references/report.md` and print the report in that format. Do not write the report from memory of an earlier format.
+
+Every finding starts with its ID `F1`, `F2`, ..., and every simplification opportunity with `S1`, `S2`, ..., numbered in report order. A report without these IDs is incomplete: the fix step and later references depend on them. The IDs match `report_id` in `findings.json`.
 
 ## 7. Finish
 
-Print the report and the bundle path. If the report has findings and `--fix` is set, read `skill://branch-review-fix` and follow it with the bundle path. The report is complete and printed before any edit. Without `--fix`, name `/skill:branch-review-fix <bundle path> [F<n> ...]` as the next step. In PR mode, include `WT` so the maintainer can inspect or remove it. Remove every snapshot worktree you created with `git worktree remove`. Leave the user's working tree exactly as found.
+Print the report. It ends with the `Bundle:` and `Fix:` lines from `references/report.md`, with the IDs filled in. If the report has findings and `--fix` is set, read `skill://branch-review-fix` and follow it with the bundle path. The report is complete and printed before any edit. Without `--fix`, the `Fix:` line is the next step. Do not print a separate next-step line without IDs. In PR mode, include `WT` so the maintainer can inspect or remove it. Remove every snapshot worktree you created with `git worktree remove`. Leave the user's working tree exactly as found.
