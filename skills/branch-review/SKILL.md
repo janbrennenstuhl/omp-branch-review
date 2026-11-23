@@ -195,4 +195,4 @@ Every finding starts with its ID `F1`, `F2`, ..., and every simplification oppor
 
 ## 7. Finish
 
-Print the report and the bundle path. If the report has findings and `--fix` is set, read `skill://branch-review-fix` and follow it with the bundle path. The report is complete and printed before any edit. Without `--fix`, name `/skill:branch-review-fix <bundle path> [F<n> ...]` as the next step. In PR mode, include `WT` so the maintainer can inspect or remove it. Remove every snapshot worktree you created with `git worktree remove`. Leave the user's working tree exactly as found.
+Print the report. It ends with the `Bundle:` and `Fix:` lines from `references/report.md`, with the IDs filled in. If the report has findings and `--fix` is set, read `skill://branch-review-fix` and follow it with the bundle path. The report is complete and printed before any edit. Without `--fix`, the `Fix:` line is the next step. Do not print a separate next-step line without IDs. In PR mode, include `WT` so the maintainer can inspect or remove it. Remove every snapshot worktree you created with `git worktree remove`. Leave the user's working tree exactly as found.
