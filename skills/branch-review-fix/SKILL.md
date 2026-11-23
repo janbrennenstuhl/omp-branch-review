@@ -16,7 +16,7 @@ You address review findings. A finding is a claim with evidence, not an order. Y
 
 One of:
 
-- **A review bundle path**, for example `local://branch-review/<short-head>/`. Read `findings.json` and take every item with the state `reported`. These were already verified by `br-verifier`. Read `intent.md` and `rules.md` from the same bundle. If the bundle no longer exists, ask for the pasted report.
+- **A review bundle path**: `local://branch-review/<short-head>/` in the session that ran the review, or the bundle's directory on disk, which the report prints on its `Bundle:` line. `local://` resolves only in its own session, so in a new session use the disk path. Read `findings.json` and take every item with the state `reported`. These were already verified by `br-verifier`. Read `intent.md` and `rules.md` from the same bundle. If the bundle no longer exists, ask for the pasted report.
 - **Pasted findings** from any source. Treat them as unverified.
 - **No argument**: use the bundle of the last `branch-review` run in this session.
 

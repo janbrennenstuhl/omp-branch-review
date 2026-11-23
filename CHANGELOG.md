@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- The report has a **Not reported** section. It counts the candidates the verification removed, by reason, and names each dropped P0 to P2 candidate with its location and reason. `--show-dropped` lists all of them. Dropped items in `findings.json` carry a `drop_reason`.
+- The report's `local://` references are Markdown links, which omp makes clickable in terminals with hyperlink support. The `Bundle:` line also prints the bundle's directory on disk, for use outside omp and in later sessions.
+- The review writes the printed report to `report.md` in the bundle.
+- `branch-review-fix` accepts the bundle's disk path, so a review from an earlier session can still be fixed.
 - Every reported finding has an ID (`F1`, `F2`, ...) and every simplification opportunity one as well (`S1`, ...). `findings.json` stores it as `report_id`. The report ends with the fix command for its P0 and P1 findings.
 - `branch-review-fix` takes report IDs: `F1 F3 S2`, a range `F1-F4`, or `--skip F2`. An unknown ID stops the run.
 - `br-dataflow`, a new reviewer. It follows each value the change adds or alters from every writer to every reader. It reports readers that expect another form, old data that the new code mishandles, checks that guard another value than the one used, changed errors that alter what a consumer returns, and facts stored twice.

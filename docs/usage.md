@@ -5,7 +5,7 @@
 ```text
 /skill:branch-review [#N | PR URL] [--base ref] [--spec dir | --no-spec]
                      [--scope head|worktree] [--depth quick]
-                     [--checks | --no-checks] [--no-judge] [--fix]
+                     [--checks | --no-checks] [--no-judge] [--show-dropped] [--fix]
 ```
 
 All arguments are optional.
@@ -35,6 +35,7 @@ In branch mode the base is taken from `--base`, then `origin/HEAD`, then `main`,
 | `--depth quick` | Correctness, tests, and simplicity only. No security, data flow, or architecture reviewer, no second opinion, no separate verifier agent. |
 | `--checks` / `--no-checks` | Run or skip the project's test, build, and lint commands. |
 | `--no-judge` | Do not use the `judge` role on large changes. See [Models](models.md#the-judge-role). |
+| `--show-dropped` | List every candidate the verification removed under **Not reported**, not only the P0 to P2 ones. |
 | `--fix` | Branch mode only. After the report, continue with [branch-review-fix](fixing-findings.md). |
 
 ## Recipes
@@ -96,6 +97,8 @@ A green suite proves only what its tests assert. The report never says a behavio
 
 **Coverage gaps.** Appears only when something was not reviewed: a reviewer failed, a check could not run, or a check also fails on the base.
 
+**Not reported.** What the verification removed. One line counts the candidates by reason: refuted, pre-existing, unproven, merged as duplicates, below 0.7 confidence. Then each dropped P0 to P2 candidate gets one line with its candidate ID, location, and the reason, at most ten. A pre-existing defect is real, only not caused by this branch, so you may want to file it. These items never change the verdict. Pass `--show-dropped` to list all of them.
+
 ## Verdicts
 
 | Verdict | When |
@@ -106,17 +109,30 @@ A green suite proves only what its tests assert. The report never says a behavio
 
 ## The review bundle
 
-Every review writes its inputs and results to `local://branch-review/<short-head>/`. The report ends with this path.
+Every review writes its inputs and results to `local://branch-review/<short-head>/`. The report ends with three lines:
+
+```text
+Bundle: local://branch-review/4f2a91c/ · on disk: `/home/you/.omp/agent/sessions/…/local/branch-review/4f2a91c/`
+Report: report.md · Audit: findings.json
+Fix: `/skill:branch-review-fix local://branch-review/4f2a91c/ F1 F2`
+```
+
+`local://` is omp's session scratch space. It is not a path your file manager or editor knows. There are three ways to open the files:
+
+- **Click.** The `local://` names are links. In a terminal with hyperlink support, Ctrl+click or Cmd+click opens the file or directory.
+- **Inside omp.** `/local branch-review/4f2a91c/findings.json` opens a file in `$EDITOR`. `/local` alone, or Alt+G, shows a picker. `/copy local` copies the session's `local://` directory.
+- **Outside omp.** Use the `on disk:` path. It also works in a later omp session, where `local://` points to that session's own scratch space.
 
 | File | Content |
 |---|---|
+| `report.md` | The report as printed. |
 | `findings.json` | Every candidate with its sources, the verifier's verdict, and whether it was reported or dropped, with the reason. Reported items carry their report ID as `report_id`. |
 | `intent.md` | The goal the change was judged against, as numbered requirements. |
 | `checks.md`, `checks/` | Check results and full logs. |
 | `diff.patch`, `files.txt` | The reviewed diff. |
 | `candidates/` | Raw output of each reviewer. |
 
-Open `findings.json` when you want to know why something was *not* reported. Pass the bundle path to [branch-review-fix](fixing-findings.md) to act on the findings.
+Open `findings.json` for the full reasoning behind every item under **Not reported**. Pass the bundle path to [branch-review-fix](fixing-findings.md) to act on the findings.
 
 ## Small and large changes
 

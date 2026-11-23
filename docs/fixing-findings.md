@@ -14,11 +14,14 @@ The review is read-only. `branch-review-fix` is the separate step that acts on i
 /skill:branch-review-fix local://branch-review/4f2a91c/    # a specific review bundle
 /skill:branch-review-fix local://branch-review/4f2a91c/ F1 F3 S2   # only these findings
 /skill:branch-review-fix local://branch-review/4f2a91c/ --skip F2  # all findings except F2
+/skill:branch-review-fix ~/.omp/agent/sessions/…/local/branch-review/4f2a91c/  # a bundle from an earlier session, by its disk path
 /skill:branch-review-fix <pasted findings>                 # findings from any reviewer
 /skill:branch-review --fix                                 # review, then fix, in one go
 ```
 
 Every finding in the report has an ID: `F1`, `F2`, ... for findings and `S1`, `S2`, ... for simplification opportunities. The report ends with the fix command for its P0 and P1 findings, ready to copy. An ID that does not exist in the bundle stops the run with the list of valid IDs.
+
+`local://` resolves only in the omp session that ran the review. In a new session, pass the `on disk:` path from the report's `Bundle:` line instead.
 
 Pasted findings from a human or another tool work too. They are treated as unverified and checked first.
 

@@ -62,7 +62,7 @@ Not reported: style a linter owns, "consider" remarks without a failure path, an
 - `refuted` and `pre_existing` candidates are dropped. An `unproven` candidate is dropped too, unless it is a P0 or P1 on a protected subject: memory safety, concurrency, data loss, authentication and authorization, injection, public API contracts, secrets, or cryptography. Then it stays as a P2 question to the author.
 - The reported confidence is the lower of the reviewer's and the verifier's value.
 
-Nothing is thrown away silently. Every dropped candidate is recorded in `findings.json` with the reason.
+Nothing is thrown away silently. Every dropped candidate is recorded in `findings.json` with the reason. The report's **Not reported** section counts them by reason and names each dropped P0 to P2 candidate, so you can see what the filter removed. `--show-dropped` lists all of them.
 
 ## Safety
 
