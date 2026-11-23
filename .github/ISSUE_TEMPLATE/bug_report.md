@@ -30,5 +30,5 @@ labels: bug
 - branch-review version:
 - `omp --version`:
 - OS:
-- Models behind the roles (`slow`, `default`, `review_alt`, `review_verify`, `review_fast`, `review_security`, `judge`):
+- Models behind the roles (`review_primary`, `review_alt`, `review_verify`, `review_fast`, `review_security`, `judge`, and `default` and `slow` if a review role is unset):
 - Spec Kit project: yes / no
