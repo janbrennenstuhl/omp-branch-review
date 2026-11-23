@@ -2,7 +2,7 @@
 name: br-verifier
 description: "Branch review: adversarial verification of candidate findings against the code. Tries to refute each candidate and returns a verdict per candidate. Read-only."
 tools: read, find, grep, glob, lsp, ast_grep, bash
-model: ["@review_verify", "@plan", "@slow"]
+model: ["@review_verify", "@slow"]
 structured: true
 autoloadSkills: [branch-review-rubric]
 output:

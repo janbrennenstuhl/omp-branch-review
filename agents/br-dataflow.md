@@ -3,7 +3,7 @@ name: br-dataflow
 description: "Branch review: follows each value the change adds or alters from every writer to every reader, across transformations, storage, and component boundaries. Read-only."
 tools: read, find, grep, glob, lsp, ast_grep, bash
 spawns: scout
-model: ["@slow", "@default"]
+model: ["@default", "@slow"]
 structured: true
 autoloadSkills: [branch-review-rubric]
 output:

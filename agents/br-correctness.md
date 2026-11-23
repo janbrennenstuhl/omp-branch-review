@@ -3,7 +3,7 @@ name: br-correctness
 description: "Branch review: bugs, failure paths, contract breaks, and integration and dispatch gaps. Read-only."
 tools: read, find, grep, glob, lsp, ast_grep, bash
 spawns: scout
-model: ["@slow", "@default"]
+model: ["@default", "@slow"]
 structured: true
 autoloadSkills: [branch-review-rubric]
 output:
