@@ -172,7 +172,7 @@ Every reviewer output is a candidate, not a finding.
 
 A deliberate design can still break an established architectural contract. Keep such a concern with evidence and a concrete question. Do not use test-gap confidence as confidence that the behavior is broken.
 
-Write `findings.json` to the bundle directory: every candidate with its sources, verifier verdict, and final state (`reported`, or `dropped` with the reason). The report never lists dropped items. The file exists so that the review can be audited and evaluated.
+Write `findings.json` to the bundle directory: every candidate with its sources, verifier verdict, and final state (`reported`, or `dropped` with the reason). A reported item also carries `report_id`, the `F<n>` or `S<n>` it has in the report (`references/report.md`), and `merged_ids`, the candidate IDs folded into it. Number the report first, then write the file, so the two always agree. The report never lists dropped items. The file exists so that the review can be audited and evaluated.
 
 Priorities:
 
@@ -193,4 +193,4 @@ Read `skill://branch-review/references/report.md` and print the report in that f
 
 ## 7. Finish
 
-Print the report and the bundle path. If the report has findings and `--fix` is set, read `skill://branch-review-fix` and follow it with the bundle path. The report is complete and printed before any edit. Without `--fix`, name `/skill:branch-review-fix <bundle path>` as the next step. In PR mode, include `WT` so the maintainer can inspect or remove it. Remove every snapshot worktree you created with `git worktree remove`. Leave the user's working tree exactly as found.
+Print the report and the bundle path. If the report has findings and `--fix` is set, read `skill://branch-review-fix` and follow it with the bundle path. The report is complete and printed before any edit. Without `--fix`, name `/skill:branch-review-fix <bundle path> [F<n> ...]` as the next step. In PR mode, include `WT` so the maintainer can inspect or remove it. Remove every snapshot worktree you created with `git worktree remove`. Leave the user's working tree exactly as found.

@@ -12,9 +12,13 @@ The review is read-only. `branch-review-fix` is the separate step that acts on i
 ```text
 /skill:branch-review-fix                                   # the last review of this session
 /skill:branch-review-fix local://branch-review/4f2a91c/    # a specific review bundle
+/skill:branch-review-fix local://branch-review/4f2a91c/ F1 F3 S2   # only these findings
+/skill:branch-review-fix local://branch-review/4f2a91c/ --skip F2  # all findings except F2
 /skill:branch-review-fix <pasted findings>                 # findings from any reviewer
 /skill:branch-review --fix                                 # review, then fix, in one go
 ```
+
+Every finding in the report has an ID: `F1`, `F2`, ... for findings and `S1`, `S2`, ... for simplification opportunities. The report ends with the fix command for its P0 and P1 findings, ready to copy. An ID that does not exist in the bundle stops the run with the list of valid IDs.
 
 Pasted findings from a human or another tool work too. They are treated as unverified and checked first.
 
@@ -52,13 +56,13 @@ P2 questions to the author are put to you, not "fixed".
 ```markdown
 | Finding | Priority | Disposition | Evidence | Commit |
 |---|---|---|---|---|
-| Spec-2: Reject expired tokens | P1 | accept | `refresh.go:88` skips the expiry check | `a1b2c3d` |
+| F2: Reject expired tokens | P1 | accept | `refresh.go:88` skips the expiry check | `a1b2c3d` |
 ```
 
 Below the table: changed files, the verification that ran with its results, the commits, and open questions.
 
 ## Good to know
 
-- **Simplification opportunities are optional.** They are applied only when you ask for them.
+- **Simplification opportunities are optional.** They are applied only when you ask for them, for example by naming `S1`.
 - **Spec Kit projects:** work that is not built yet is unfinished implementation, not a defect. It is deferred to `/speckit.converge` and `/speckit.implement`. Spec, plan, and tasks are never edited to make a finding disappear.
 - **Records:** `remediation.md` and `dispositions.json` are written to the review bundle, so you can see later what was decided and why.
