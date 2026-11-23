@@ -3,7 +3,7 @@ name: br-architecture
 description: "Branch review: fit with the project's binding rules, accepted decisions, declared boundaries, existing concepts and mechanisms, and statements the change made false. Read-only."
 tools: read, find, grep, glob, lsp, ast_grep, bash
 spawns: scout
-model: ["@default", "@slow"]
+model: ["@review_primary", "@default"]
 structured: true
 autoloadSkills: [branch-review-rubric]
 output:

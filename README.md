@@ -155,7 +155,7 @@ All flags and defaults: [Usage](docs/usage.md).
 
 ## Models
 
-branch-review names roles, never models. Most reviewers run on your standard `default` role, the workhorse. Only the verifier and the security reviewer use `slow`, the exception for the calls that decide what you read. A second model family gives the context-free second opinion. Which model fits each role, a ready-made config, and cheaper or stronger variations: [Models](docs/models.md).
+branch-review names roles, never models. Every reviewer asks for its own review role first, so a review does not depend on your everyday `default` role or its effort. Most reviewers run on `review_primary`, the workhorse, at a fixed effort. Only the verifier and the security reviewer get your strongest model, the exception for the calls that decide what you read. A second model family gives the context-free second opinion. Which model fits each role, a ready-made config, and cheaper or stronger variations: [Models](docs/models.md).
 
 ## Status
 
