@@ -53,7 +53,7 @@ There is no test suite, so the evidence for a change is a review run.
 Rules that keep the plugin coherent:
 
 - **Reviewers stay read-only.** A `br-*` agent gets no tool that edits files, runs commands, or reaches the network. The review never edits, commits, pushes, installs, or comments on GitHub. See [docs/how-it-works.md](docs/how-it-works.md#safety).
-- **Agents name roles, not models.** Use `@role` selectors in `model:` and end every chain with a standard `omp` role, so that the plugin works without extra configuration. Add a custom role only for a seat that should differ from `slow` on purpose. Name it `review_<seat>`, reuse the name speckit-review has for the same seat, and document it in [docs/models.md](docs/models.md).
+- **Agents name roles, not models.** Use `@role` selectors in `model:` and end every chain with a standard `omp` role, so that the plugin works without extra configuration. Reviewers run on `default`. Put an agent on `slow` only if one wrong call there changes the verdict. Add a custom role only for a seat that should differ from `default` or `slow` on purpose. Name it `review_<seat>`, reuse the name speckit-review has for the same seat, and document it in [docs/models.md](docs/models.md).
 - **Evidence rules live in one place.** Change `skills/branch-review-rubric/SKILL.md` instead of repeating a rule in each agent.
 - **The boundary to `/speckit.converge` stays.** The review does not list unbuilt work and does not write `tasks.md`. See [docs/spec-kit.md](docs/spec-kit.md).
 - **Keep prompts short.** Add an instruction only when a run shows that it changes the result.

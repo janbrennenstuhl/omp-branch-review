@@ -153,21 +153,9 @@ More: [How it works](docs/how-it-works.md), including the safety guarantees.
 
 All flags and defaults: [Usage](docs/usage.md).
 
-## Recommended models
+## Models
 
-branch-review runs on whatever your omp roles resolve to. The main lanes use your standard `slow` role, so nothing needs configuring. A good setup uses a strong, cost-efficient reasoning model for `slow`, a **different model family** for the second opinion and the verifier, and a cheaper model for the narrow lanes:
-
-```yaml
-# ~/.omp/agent/config.yml
-modelRoles:
-  slow: openrouter/openai/gpt-6.2-sol:high
-  review_alt: openrouter/anthropic/claude-opus-5.5:high
-  review_verify: openrouter/anthropic/claude-opus-5.5:high
-  review_fast: openrouter/google/gemini-4-hydrogen:high
-  judge: openrouter/typesafe/jev-1.14
-```
-
-Per-role reasons and the Best results, Fastest, Budget and local profiles: [Models](docs/models.md).
+branch-review names roles, never models. Most reviewers run on your standard `default` role, the workhorse. Only the verifier and the security reviewer use `slow`, the exception for the calls that decide what you read. A second model family gives the context-free second opinion. Which model fits each role, a ready-made config, and cheaper or stronger variations: [Models](docs/models.md).
 
 ## Status
 
