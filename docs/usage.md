@@ -115,6 +115,8 @@ Every review writes its inputs and results to `local://branch-review/<short-head
 | `checks.md`, `checks/` | Check results and full logs. |
 | `diff.patch`, `files.txt` | The reviewed diff. |
 | `candidates/` | Raw output of each reviewer. |
+| `remediation.md`, `dispositions.json` | Written by [branch-review-fix](fixing-findings.md): the plan and the decision per finding. |
+| `feedback.json` | Written by [branch-review-feedback](feedback.md): your verdict per finding. |
 
 Open `findings.json` when you want to know why something was *not* reported. Pass the bundle path to [branch-review-fix](fixing-findings.md) to act on the findings.
 

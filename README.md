@@ -117,7 +117,8 @@ Nine of the eleven candidates did not survive verification. You never see them, 
 | **Real check results** | Runs the test, build, and lint commands your project already documents. Tells failures your branch caused from ones that were there before. |
 | **Simplification pass** | Lists code you could delete or replace with the standard library, with the net line count. Never affects the verdict. |
 | **Branches and PRs** | Review the current branch, uncommitted work, or any PR by number or URL in an isolated worktree. |
-| **Optional fix step** | `branch-review-fix` triages the findings, fixes the real ones with regression tests, and commits. |
+| **Optional fix step** | `branch-review-fix` triages the findings, fixes the real ones with regression tests, and commits. Pass report IDs to fix only some. |
+| **Feedback per finding** | `branch-review-feedback` records useful, wrong, noise, or missed per finding, for the eval corpus. |
 
 ## How it works
 
@@ -149,6 +150,8 @@ More: [How it works](docs/how-it-works.md), including the safety guarantees.
 /skill:branch-review --depth quick        # three reviewers, faster and cheaper
 /skill:branch-review --fix                # review, then continue into the fix step
 /skill:branch-review-fix                  # fix the findings of the last review
+/skill:branch-review-fix F1 F3            # fix only F1 and F3
+/skill:branch-review-feedback F2 wrong: guarded at auth.go:40
 ```
 
 All flags and defaults: [Usage](docs/usage.md).
@@ -183,6 +186,7 @@ Per-role reasons and the Best results, Fastest, Budget and local profiles: [Mode
 | [How it works](docs/how-it-works.md) | Understand the pipeline, the reviewers, the evidence rules and the safety guarantees |
 | [Spec Kit](docs/spec-kit.md) | Use the spec as review intent, and see the boundary to `/speckit.converge` |
 | [Fixing findings](docs/fixing-findings.md) | Triage, fix, test and commit with `branch-review-fix` |
+| [Feedback](docs/feedback.md) | Tell the review which findings were useful, wrong, or missing |
 
 ## FAQ
 

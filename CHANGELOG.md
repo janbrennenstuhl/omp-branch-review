@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 
 - Every reported finding has an ID (`F1`, `F2`, ...) and every simplification opportunity one as well (`S1`, ...). `findings.json` stores it as `report_id`. The report ends with the fix command for its P0 and P1 findings.
+- `branch-review-feedback`, a new skill. `/skill:branch-review-feedback F2 wrong: <why>, F5 noise, missed: <what>` writes `feedback.json` into the bundle, in the `review-feedback@1` format, for the eval harness.
 - `branch-review-fix` takes report IDs: `F1 F3 S2`, a range `F1-F4`, or `--skip F2`. An unknown ID stops the run.
 - `br-dataflow`, a new reviewer. It follows each value the change adds or alters from every writer to every reader. It reports readers that expect another form, old data that the new code mishandles, checks that guard another value than the one used, changed errors that alter what a consumer returns, and facts stored twice.
 - `br-architecture`, a new reviewer. It checks the change against the project's binding rules, accepted decisions, declared boundaries, and existing concepts and mechanisms, and reports documentation and comments the change made false. `br-correctness` no longer judges architectural fit.
