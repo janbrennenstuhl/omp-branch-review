@@ -100,7 +100,7 @@ Every variation keeps the scheme. It changes efforts and the cheap seats first, 
 | `review_fast` | Gemini 4 Hydrogen `:high` | Claude Sonnet 5.5 `:medium` | Claude Haiku 5.5 `:medium` | GLM-5.3 Flash `:high` |
 | `review_verify` | Claude Opus 5.5 `:high` | Claude Opus 5.5 `:xhigh` | Claude Opus 5.5 `:medium` | Kimi K3.1 Pro `:high` |
 | `review_security` | Claude Opus 5.5 `:high` | GPT 6.2 Astra `:xhigh` | Claude Opus 5.5 `:medium` | Kimi K3.1 Pro `:high` |
-| `judge` | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 | none, run with `--no-judge` |
+| `judge` | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 | winnow:e4b, local |
 
 ### High stakes
 
@@ -134,7 +134,7 @@ modelRoles:
 
 ### Open weights
 
-Every seat on a model whose weights you can download, served through OpenRouter. Use it when you want to self-host later, avoid closed-model terms, or spend far less. The scheme stays: a cheap workhorse, the strongest model only on the verifier and security, and three families, so `review_alt` and `review_verify` both differ from `review_primary`.
+Every seat on a model whose weights you can download: the reviewers through OpenRouter, the judge on your machine. Use it when you want to self-host later, avoid closed-model terms, or spend far less. The scheme stays: a cheap workhorse, the strongest model only on the verifier and security, and three families, so `review_alt` and `review_verify` both differ from `review_primary`.
 
 ```yaml
 modelRoles:
@@ -143,7 +143,10 @@ modelRoles:
   review_security: openrouter/moonshotai/kimi-k3.1-pro:high          # security, Moonshot
   review_alt: openrouter/z-ai/glm-5.3:high                           # fresh eyes, Z.ai
   review_fast: openrouter/z-ai/glm-5.3-flash:high                    # tests, simplicity
-  # judge: no open-weight decision model is on OpenRouter. Run with --no-judge.
+  judge: <local-provider>/winnow:e4b                                 # local, Apache 2.0
+retry:
+  fallbackChains:
+    judge: []
 ```
 
 Why these picks:
@@ -155,7 +158,7 @@ Why these picks:
 
 Things to know:
 
-- **No open-weight judge on OpenRouter.** TypeSafe Jev, Gemini Decision 1 and GPT 6 Luna Decisions are all closed. With no `judge` role set, omp still uses Jev if you have a TypeSafe key, so pass `--no-judge`. The review works without it. To keep a judge, run winnow:e4b on your machine as in [Local judge](#local-judge).
+- **`judge`: winnow:e4b, local.** Every decision model on OpenRouter is closed: TypeSafe Jev, Gemini Decision 1 and GPT 6 Luna Decisions. winnow:e4b is a Gemma 4 E4B fine-tune under Apache 2.0, and its calibration is close to Jev's (see [Which judge?](#which-judge)). It needs a GPU with about 9 GB for large changes. Replace `<local-provider>` with your Ollaya provider in omp, and keep the fallback chain empty, so no judge call goes to a closed model. Without a local server, pass `--no-judge` instead: with no `judge` role set, omp still uses Jev if you have a TypeSafe key.
 - **Kimi is the expensive seat.** Moonshot charges $2 / $10 per million tokens, and in long sessions with a huge context Kimi used far more tokens than other models (Bito measured more than three times the cost of Opus 5.5 over 20 turns). The verifier and security run once each, so this stays bounded. If cost spikes, set `review_security` to GLM-5.3 `:high` first.
 - **Cheap OpenRouter endpoints often serve fp4 weights.** The benchmarks above ran on the labs' own APIs or fp8 hosts. If findings look weak, restrict providers or quantizations in your OpenRouter settings before you change a model.
 - **These are weaker than the recommended config on long agentic work.** On LiveBench's long-horizon agentic board the best open models score about 39, against 83 for Claude Fable 5.2. A review run is shorter than those tasks, but compare a few reviews against the recommended config before you rely on this one.
