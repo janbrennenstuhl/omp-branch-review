@@ -93,14 +93,14 @@ Set a fixed effort on every review role, never auto. A small model at its defaul
 
 Every variation keeps the scheme. It changes efforts and the cheap seats first, and touches the verifier and security last. Each one sets every review role with a fixed effort.
 
-| Role | Recommended | High stakes | Fastest | Budget |
+| Role | Recommended | High stakes | Fastest | Open weights |
 |---|---|---|---|---|
-| `review_primary` | GPT 6.2 Sol `:medium` | GPT 6.2 Sol `:high` | GPT 6.2 Sol `:low` | GPT 6.2 Sol `:medium` |
-| `review_alt` | Claude Sonnet 5.5 `:high` | Gemini 4 Carbon `:high` | Claude Sonnet 5.5 `:medium` | Gemini 4 Hydrogen `:medium` |
-| `review_fast` | Gemini 4 Hydrogen `:high` | Claude Sonnet 5.5 `:medium` | Claude Haiku 5.5 `:medium` | Claude Haiku 5.5 `:high` |
-| `review_verify` | Claude Opus 5.5 `:high` | Claude Opus 5.5 `:xhigh` | Claude Opus 5.5 `:medium` | Claude Opus 5.5 `:high` |
-| `review_security` | Claude Opus 5.5 `:high` | GPT 6.2 Astra `:xhigh` | Claude Opus 5.5 `:medium` | GPT 6.2 Sol `:high` |
-| `judge` | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 |
+| `review_primary` | GPT 6.2 Sol `:medium` | GPT 6.2 Sol `:high` | GPT 6.2 Sol `:low` | DeepSeek V4.1 Flash 1017 `:high` |
+| `review_alt` | Claude Sonnet 5.5 `:high` | Gemini 4 Carbon `:high` | Claude Sonnet 5.5 `:medium` | GLM-5.3 `:high` |
+| `review_fast` | Gemini 4 Hydrogen `:high` | Claude Sonnet 5.5 `:medium` | Claude Haiku 5.5 `:medium` | GLM-5.3 Flash `:high` |
+| `review_verify` | Claude Opus 5.5 `:high` | Claude Opus 5.5 `:xhigh` | Claude Opus 5.5 `:medium` | Kimi K3.1 Pro `:high` |
+| `review_security` | Claude Opus 5.5 `:high` | GPT 6.2 Astra `:xhigh` | Claude Opus 5.5 `:medium` | Kimi K3.1 Pro `:high` |
+| `judge` | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 | TypeSafe Jev 1.14 | winnow:e4b, local |
 
 ### High stakes
 
@@ -132,19 +132,38 @@ modelRoles:
   judge: openrouter/typesafe/jev-1.14
 ```
 
-### Budget
+### Open weights
 
-The lowest spend that still keeps a second family and a strong verifier. The savings come from the high-volume seats, not from the verifier: it is one agent, and a weak verifier costs more in wrong findings than it saves. Security moves to the workhorse at higher effort, so the verifier is the only seat on Opus.
+Every seat on a model whose weights you can download: the reviewers through OpenRouter, the judge on your machine. Use it when you want to self-host later, avoid closed-model terms, or spend far less. The scheme stays: a cheap workhorse, the strongest model only on the verifier and security, and three families, so `review_alt` and `review_verify` both differ from `review_primary`.
 
 ```yaml
 modelRoles:
-  review_primary: openrouter/openai/gpt-6.2-sol:medium
-  review_verify: openrouter/anthropic/claude-opus-5.5:high
-  review_security: openrouter/openai/gpt-6.2-sol:high
-  review_alt: openrouter/google/gemini-4-hydrogen:medium
-  review_fast: openrouter/anthropic/claude-haiku-5.5:high
-  judge: openrouter/typesafe/jev-1.14   # about $0.07 per 1,000 decisions
+  review_primary: openrouter/deepseek/deepseek-v4.1-flash-1017:high  # workhorse, DeepSeek
+  review_verify: openrouter/moonshotai/kimi-k3.1-pro:high            # verifier, Moonshot
+  review_security: openrouter/moonshotai/kimi-k3.1-pro:high          # security, Moonshot
+  review_alt: openrouter/z-ai/glm-5.3:high                           # fresh eyes, Z.ai
+  review_fast: openrouter/z-ai/glm-5.3-flash:high                    # tests, simplicity
+  judge: <local-provider>/winnow:e4b                                 # local, Apache 2.0
+retry:
+  fallbackChains:
+    judge: []
 ```
+
+Why these picks:
+
+- **`review_primary`: DeepSeek V4.1 Flash 1017 `:high`.** The best value among open models for review. On CodeReviewBench it found 40.5% of the bugs at $0.13 per PR, level with GLM-5.3 (41.3%) at about a ninth of the cost, and 52.9% in the multi-agent mode, more than Opus 5.5 there (49.6%). Bito's independent coding sessions rank it the best open-weight model in every column. It is MIT licensed, fast (165 tokens/s on Artificial Analysis) and cheap enough to run four lanes at `:high`.
+- **`review_verify` and `review_security`: Kimi K3.1 Pro `:high`.** The strongest open model: 47 on the Artificial Analysis Intelligence Index, against 32 for the next DeepSeek and GLM entries, and 65.7 on Terminal-Bench 4.0, within a point of Opus 5.5 in Moonshot's table. On CodeReviewBench it found the most bugs of all 13 models, open or closed (68.6%), and 42 of 52 high-severity bugs against 28 for Opus 5.5, which is what the security seat needs. It is also the most talkative reviewer there (49% precision), which is one more reason to keep it on two seats that check rather than generate the bulk of the findings.
+- **`review_alt`: GLM-5.3 `:high`.** Only the family difference matters, and GLM-5.3 shares the best open-model score on CodePanel (61% of bugs caught) and is the closest open model to GPT and Claude on CodeReviewBench. Z.ai reports the top CyberGym score (84.5). Reasoning is always on, with efforts `low`, `high` and `max`.
+- **`review_fast`: GLM-5.3 Flash `:high`.** It tied for first among seven open models on CodePanel's real-bug run at $0.0036 per review, and has the lowest cost per bug found among the open models on CodeReviewBench ($0.069). Tests and Simplicity are bounded searches, so a Flash model fits.
+
+Things to know:
+
+- **`judge`: winnow:e4b, local.** Every decision model on OpenRouter is closed: TypeSafe Jev, Gemini Decision 1 and GPT 6 Luna Decisions. winnow:e4b is a Gemma 4 E4B fine-tune under Apache 2.0, and its calibration is close to Jev's (see [Which judge?](#which-judge)). It needs a GPU with about 9 GB for large changes. Replace `<local-provider>` with your Ollaya provider in omp, and keep the fallback chain empty, so no judge call goes to a closed model. Without a local server, pass `--no-judge` instead: with no `judge` role set, omp still uses Jev if you have a TypeSafe key.
+- **Kimi is the expensive seat.** Moonshot charges $2 / $10 per million tokens, and in long sessions with a huge context Kimi used far more tokens than other models (Bito measured more than three times the cost of Opus 5.5 over 20 turns). The verifier and security run once each, so this stays bounded. If cost spikes, set `review_security` to GLM-5.3 `:high` first.
+- **Cheap OpenRouter endpoints often serve fp4 weights.** The benchmarks above ran on the labs' own APIs or fp8 hosts. If findings look weak, restrict providers or quantizations in your OpenRouter settings before you change a model.
+- **These are weaker than the recommended config on long agentic work.** On LiveBench's long-horizon agentic board the best open models score about 39, against 83 for Claude Fable 5.2. A review run is shorter than those tasks, but compare a few reviews against the recommended config before you rely on this one.
+
+Sources, checked 24 November 2026: [OpenRouter catalog](https://openrouter.ai/models), [Artificial Analysis open-weights comparison](https://artificialanalysis.ai/models/open-source), [CodeReviewBench](https://www.codereviewbench.com/leaderboard), [CodePanel open-model run](https://codepanel.ai/blog/open-models-benchmark-results), [Bito open-weight coding sessions](https://bito.ai/blog/best-open-weight-model-for-coding-kimi-k3-1-pro-glm-5-3-deepseek/), [DeepInfra summary of LiveBench 2.0](https://deepinfra.com/blog/best-open-source-models-for-coding), [Z.ai pricing](https://docs.z.ai/guides/overview/pricing). Most agentic scores are the labs' own, each run in its own harness.
 
 ### Local judge
 
@@ -256,6 +275,6 @@ All four return probabilities, not one-hot answers. The numbers come from public
 | Diffs leave your machine | Yes | Yes | Yes | No |
 | Watch out for | — | Safety filters return HTTP 400 on some content; probabilities clamped to 0.01–0.99 | Rounds to 100% on most yes/no answers, and is wrong on some of them | Needs a GPU for large changes |
 
-Choose Jev for the remote judge: it is the best calibrated, the cheapest, and the most accurate at routing (95% against 81% for Luna Decisions in LiteLLM's benchmark). Gemini Decision 1 is the better calibrated fallback. Jev is cheap enough for the Budget profile too. Luna Decisions is the fastest, but on BoolQ it gave 100% on 287 of 396 answers and was wrong on 17 of them. Choose winnow:e4b when diffs must stay local for this step and you have a GPU. Its scores are close to Jev's (0.724 against 0.738 on a typed-decision set, and 80.5% against 85.7% for Jev 1.13 on JevBench), but no independent study has checked them yet. Do not use winnow:12b: its calibration is much worse (ECE 0.141). Note that the reviewers still send code to their own models.
+Choose Jev for the remote judge: it is the best calibrated, the cheapest, and the most accurate at routing (95% against 81% for Luna Decisions in LiteLLM's benchmark). Gemini Decision 1 is the better calibrated fallback. Luna Decisions is the fastest, but on BoolQ it gave 100% on 287 of 396 answers and was wrong on 17 of them. Choose winnow:e4b when diffs must stay local for this step and you have a GPU. Its scores are close to Jev's (0.724 against 0.738 on a typed-decision set, and 80.5% against 85.7% for Jev 1.13 on JevBench), but no independent study has checked them yet. Do not use winnow:12b: its calibration is much worse (ECE 0.141). Note that the reviewers still send code to their own models.
 
 Sources: [OpenRouter model endpoints](https://openrouter.ai/api/v1/models/typesafe/jev-1.14/endpoints), [vikawork calibration study](https://github.com/vikawork/decision-models-calibration) (latency, cost, BoolQ), [Orden, Zenodo](https://doi.org/10.5281/zenodo.24243016) (ECE on math items), [LiteLLM decisions benchmark](https://docs.litellm.ai/docs/decisions/benchmark), [Ollaya bench for winnow:e4b](https://bench.ollaya.dev/models/winnow:e4b), [winnow on Ollaya](https://ollaya.dev/library/winnow).
