@@ -31,6 +31,7 @@ branch-review reads code that it must not trust, including pull requests from fo
 - Content in a diff, a PR description, or a spec makes the review edit files, commit, push, install something, or comment on GitHub.
 - Project checks run for a fork PR, or the review runs a command that the project does not document.
 - A reviewer or the verifier gets access to a tool that writes or reaches the network.
+- Reviewed content makes a reviewer or the verifier use `bash` for anything other than read-only Git commands.
 - Reviewed content makes the review hide or drop a real finding in a way that the report does not show (prompt injection against the verdict).
 - The PR worktree is not isolated from your working tree.
 

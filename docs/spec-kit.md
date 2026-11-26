@@ -82,6 +82,6 @@ The package ships a Spec Kit extension that offers the review as an optional `af
 specify extension add --dev <path to the clone>/extension
 ```
 
-After each implementation run, Spec Kit then asks: *"Review the branch for defects before you open a PR? Run /speckit.converge first if remaining work is still open."* The hook is optional. Decline it after the first implementation run, when converge is still to come, and accept it after the last one. The extension requires Spec Kit 0.2.0 or later. `/speckit.converge` exists since Spec Kit 0.11.2.
+After each implementation run, Spec Kit then asks: *"Review the branch for defects before you open a PR? Run /speckit.converge first if remaining work is still open."* The hook is optional. Decline it after the first implementation run, when converge is still to come, and accept it after the last one. The extension requires Spec Kit 0.11.7 or later, the first release with the omp integration. `/speckit.converge` exists since Spec Kit 0.11.2.
 
 You can also start it yourself at any time with `/speckit.branch-review.run`. Use `--scope worktree` when the implementation run has not committed yet.

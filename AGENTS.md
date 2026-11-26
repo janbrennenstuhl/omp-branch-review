@@ -18,8 +18,10 @@ Read `README.md` for what it does and `docs/how-it-works.md` for how.
 
 ## Rules
 
-1. **Reviewers stay read-only.** A `br-*` agent gets no tool that edits files,
-   runs commands, or reaches the network.
+1. **Reviewers stay read-only.** A `br-*` agent gets no tool that edits files
+   or reaches the network. Some agents have `bash`, and their prompts limit it
+   to read-only Git commands (`git show`, `git log`, `git blame`, `git diff`).
+   Do not give `bash` to an agent that does not need the Git history.
 2. **Roles, not models.** Agents use `@role` selectors and end every chain
    with a standard omp role. Only the user docs name models, as
    recommendations, in `docs/models.md` only. Every agent asks for a review

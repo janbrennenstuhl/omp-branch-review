@@ -52,7 +52,7 @@ There is no test suite, so the evidence for a change is a review run.
 
 Rules that keep the plugin coherent:
 
-- **Reviewers stay read-only.** A `br-*` agent gets no tool that edits files, runs commands, or reaches the network. The review never edits, commits, pushes, installs, or comments on GitHub. See [docs/how-it-works.md](docs/how-it-works.md#safety).
+- **Reviewers stay read-only.** A `br-*` agent gets no tool that edits files or reaches the network. Some agents have `bash`, and their prompts limit it to read-only Git commands (`git show`, `git log`, `git blame`, `git diff`). Do not give `bash` to an agent that does not need the Git history. The review never edits, commits, pushes, installs, or comments on GitHub. See [docs/how-it-works.md](docs/how-it-works.md#safety).
 - **Agents name roles, not models.** Use `@role` selectors in `model:` and end every chain with a standard `omp` role, so that the plugin works without extra configuration. Every agent asks for a review role first, so a review does not depend on the user's everyday `default` role or its effort. The main reviewers use `review_primary`, then `default`. Put an agent on the strongest model (`review_verify`, `review_security`, then `slow`) only if one wrong call there changes the verdict. Name a new role `review_<seat>`, reuse the name speckit-review has for the same seat, and document it in [docs/models.md](docs/models.md) with a fixed effort.
 - **Evidence rules live in one place.** Change `skills/branch-review-rubric/SKILL.md` instead of repeating a rule in each agent.
 - **The boundary to `/speckit.converge` stays.** The review does not list unbuilt work and does not write `tasks.md`. See [docs/spec-kit.md](docs/spec-kit.md).
@@ -69,6 +69,16 @@ Write short, plain sentences. Update the README and the guide under `docs/` toge
 - Keep one topic per pull request.
 - Add a line to the `Unreleased` section of [CHANGELOG.md](CHANGELOG.md) for every change a user can notice.
 - Do not change version numbers. The maintainer sets them at release, in `package.json`, `extension/extension.yml`, and the README badge.
+
+## Releases
+
+The maintainer releases. The steps:
+
+1. Set the version in `package.json`, `extension/extension.yml`, and the README badge.
+2. Move the `Unreleased` lines in [CHANGELOG.md](CHANGELOG.md) to a new entry for that version.
+3. On GitHub, open **Actions**, select **Release**, and run it on `main`.
+
+The workflow checks the version and the changelog entry. Then it creates the tag and publishes the release with the changelog entry as notes.
 
 ## License
 

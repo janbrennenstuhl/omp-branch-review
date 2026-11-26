@@ -47,7 +47,7 @@ In a Spec Kit project:
 specify extension add --dev <path to the clone>/extension
 ```
 
-This needs Spec Kit 0.2.0 or later. It adds two things:
+This needs Spec Kit 0.11.7 or later. It adds two things:
 
 - the command `/speckit.branch-review.run`, which starts the review;
 - an **optional** `after_implement` hook. When `/speckit.implement` finishes,

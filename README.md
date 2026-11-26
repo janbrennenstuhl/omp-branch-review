@@ -161,6 +161,8 @@ branch-review names roles, never models. Every reviewer asks for its own review 
 
 **Version 2.0.0**, the first public release. Changes per release are in the [changelog](CHANGELOG.md).
 
+What is not measured yet: the model picks in [docs/models.md](docs/models.md) are reasoned from public sources and not measured on this skill, and the two newest reviewers, Data flow and Architecture, have the fewest real runs behind them. If a review misses a defect or reports a wrong one, please [open an issue](https://github.com/janbrennenstuhl/omp-branch-review/issues).
+
 ## Documentation
 
 | Page | Read it to |

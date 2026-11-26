@@ -79,4 +79,6 @@ The review is read-only by design.
 
 Reviewers themselves never run tests, builds, linters, or formatters. Only the orchestrator runs the project's documented checks, once.
 
+No reviewer has a tool that edits files or reaches the network. Five agents (Correctness, Spec, Data flow, Architecture and the verifier) have a shell, because they read the Git history. Their prompts limit it to read-only Git commands: `git show`, `git log`, `git blame` and `git diff`. The prompt sets this limit, not a sandbox. Run the review in a container or a virtual machine if you review code that you do not trust at all.
+
 Code changes happen only in the separate [fix step](fixing-findings.md), and only when you start it.

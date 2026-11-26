@@ -5,10 +5,14 @@ extension:
   name: "Branch Review"
   version: "2.0.0"
   description: "Read-only code review of the implemented feature branch, with spec, plan, and constitution as intent. Complements /speckit.converge."
+  author: "jbspeakr"
+  repository: "https://github.com/janbrennenstuhl/omp-branch-review"
+  homepage: "https://github.com/janbrennenstuhl/omp-branch-review"
   license: MIT
 
 requires:
-  speckit_version: ">=0.2.0"
+  # 0.11.7 is the first release with the omp integration.
+  speckit_version: ">=0.11.7"
   tools:
     - name: git
       required: true

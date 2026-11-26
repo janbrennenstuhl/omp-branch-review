@@ -24,7 +24,7 @@ Many people run omp's `default` role with auto reasoning for everyday work. Auto
 
 - Two runs of the same review can reason at different depths, so their findings differ for a reason you cannot see.
 - A lane can get a low effort on a hard change and find little.
-- A review is only comparable with an eval run, or with a review from last week, when both run on the same model at the same effort. A result from the [eval harness](https://github.com/janbrennenstuhl/omp-review-evals) describes one model at one effort, and auto changes the effort on every call.
+- Two reviews are only comparable when both run on the same model at the same effort. Auto changes the effort on every call, so you cannot compare a review with the one from last week, or measure what a change to your config did.
 
 So the main reviewers ask for `review_primary` first, and every config on this page sets it with a fixed effort. Keep `default` as it suits your everyday work, auto included. Set a fixed effort on every review role, and never auto.
 
@@ -33,7 +33,7 @@ So the main reviewers ask for `review_primary` first, and every config on this p
 | Role | Used by | What the job needs | Recommended |
 |---|---|---|---|
 | `review_primary` | Correctness, Spec, Data flow, Architecture | Traces callers, contracts, and requirements across files. Runs four times per review, so cost per run matters. Needs a fixed effort. | GPT 6.2 Sol `:medium` |
-| `review_alt` | Fresh eyes | A model from a **different family** than `review_primary`. It sees only the diff and the code, to catch what the main reviewers share as a blind spot. | Claude Sonnet 5.5 `:high` |
+| `review_alt` | Fresh eyes | A model from a **different family** than `review_primary`. It sees only the diff and the code, to catch what the main reviewers share as a blind spot. | Claude Sonnet 5.5 `:medium` |
 | `review_fast` | Tests, Simplicity | A cheaper model. Both lanes are narrow and well bounded. | Gemini 4 Hydrogen `:high` |
 | `review_verify` | Verifier | The model that decides which candidates survive. The strongest judgment you have. | Claude Opus 5.5 `:high` |
 | `review_security` | Security | The model for the lane where a miss costs the most. Your strongest model, or a security-tuned one. | Claude Opus 5.5 `:high` |
@@ -44,7 +44,7 @@ Why these picks:
 
 - **`review_primary`: GPT 6.2 Sol `:medium`.** Four reviewers run on this role, so it carries most of the cost. On public review benchmarks GPT 6.1 Sol is level with Opus 5.5 (89% against 90% of bugs caught on CodePanel) with fewer false alarms, and Sol costs about a tenth as much per agentic task. `:medium` keeps the four lanes fast. Raise it to `:high` before you move a lane to a stronger model.
 - **`review_verify` and `review_security`: Claude Opus 5.5 `:high`.** Published cross-model studies found Claude the better checker of OpenAI output than the reverse. The verifier is one agent, and security is one more, so a strong model costs little here.
-- **`review_alt`: Claude Sonnet 5.5 `:high`.** Only the family difference from `review_primary` matters. Sonnet reads code well at half the price of Opus, so the second opinion does not become a third expensive seat.
+- **`review_alt`: Claude Sonnet 5.5 `:medium`.** Only the family difference from `review_primary` matters. Sonnet reads code well at half the price of Opus, so the second opinion does not become a third expensive seat. `:medium` keeps it that way: in speckit-review, which shares this role, Sonnet at `:high` took most of the time and cost of a run.
 - **`review_fast`: Gemini 4 Hydrogen `:high`.** Test gaps and simplifications are bounded searches. Hydrogen is fast and capable. Claude Haiku 5.5 `:high` is the cheapest model that still catches most bugs in review benchmarks.
 
 These picks are reasoned from the OpenRouter catalog and public benchmarks as of November 2026: Artificial Analysis, Terminal-Bench 4.1, and the code review boards CodePanel, CodeReviewBench and cross-review. **No pairing has been measured on this skill.** Adjust them to your budget and to what you see in `findings.json`.
@@ -74,7 +74,7 @@ modelRoles:
   review_primary: openrouter/openai/gpt-6.2-sol:medium        # workhorse, fixed effort
   review_verify: openrouter/anthropic/claude-opus-5.5:high    # verifier
   review_security: openrouter/anthropic/claude-opus-5.5:high  # security
-  review_alt: openrouter/anthropic/claude-sonnet-5.5:high     # fresh eyes, other family
+  review_alt: openrouter/anthropic/claude-sonnet-5.5:medium   # fresh eyes, other family
   review_fast: openrouter/google/gemini-4-hydrogen:high       # tests, simplicity
   judge: openrouter/typesafe/jev-1.14
 ```
@@ -96,7 +96,7 @@ Every variation keeps the scheme. It changes efforts and the cheap seats first, 
 | Role | Recommended | High stakes | Fastest | Open weights |
 |---|---|---|---|---|
 | `review_primary` | GPT 6.2 Sol `:medium` | GPT 6.2 Sol `:high` | GPT 6.2 Sol `:low` | DeepSeek V4.1 Flash 1017 `:high` |
-| `review_alt` | Claude Sonnet 5.5 `:high` | Gemini 4 Carbon `:high` | Claude Sonnet 5.5 `:medium` | GLM-5.3 `:high` |
+| `review_alt` | Claude Sonnet 5.5 `:medium` | Gemini 4 Carbon `:high` | Claude Sonnet 5.5 `:medium` | GLM-5.3 `:high` |
 | `review_fast` | Gemini 4 Hydrogen `:high` | Claude Sonnet 5.5 `:medium` | Claude Haiku 5.5 `:medium` | GLM-5.3 Flash `:high` |
 | `review_verify` | Claude Opus 5.5 `:high` | Claude Opus 5.5 `:xhigh` | Claude Opus 5.5 `:medium` | Kimi K3.1 Pro `:high` |
 | `review_security` | Claude Opus 5.5 `:high` | GPT 6.2 Astra `:xhigh` | Claude Opus 5.5 `:medium` | Kimi K3.1 Pro `:high` |
@@ -174,7 +174,7 @@ modelRoles:
   review_primary: openrouter/openai/gpt-6.2-sol:medium
   review_verify: openrouter/anthropic/claude-opus-5.5:high
   review_security: openrouter/anthropic/claude-opus-5.5:high
-  review_alt: openrouter/anthropic/claude-sonnet-5.5:high
+  review_alt: openrouter/anthropic/claude-sonnet-5.5:medium
   review_fast: openrouter/google/gemini-4-hydrogen:high
   judge: <local-provider>/winnow:e4b
 retry:
