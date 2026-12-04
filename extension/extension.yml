@@ -1,0 +1,38 @@
+schema_version: "1.0"
+
+extension:
+  id: branch-review
+  name: "Branch Review"
+  version: "2.0.0"
+  description: "Read-only code review of the implemented feature branch, with spec, plan, and constitution as intent. Complements /speckit.converge."
+  author: "jbspeakr"
+  repository: "https://github.com/janbrennenstuhl/omp-branch-review"
+  homepage: "https://github.com/janbrennenstuhl/omp-branch-review"
+  license: MIT
+
+requires:
+  # 0.11.7 is the first release with the omp integration.
+  speckit_version: ">=0.11.7"
+  tools:
+    - name: git
+      required: true
+    - name: omp
+      required: false
+
+provides:
+  commands:
+    - name: speckit.branch-review.run
+      file: commands/run.md
+      description: "Review the implemented feature branch with the branch-review skill"
+
+hooks:
+  after_implement:
+    command: speckit.branch-review.run
+    priority: 20
+    optional: true
+    prompt: "Review the branch for defects before you open a PR? Run /speckit.converge first if remaining work is still open."
+    description: "Read-only branch review after implementation"
+
+tags:
+  - review
+  - verification
