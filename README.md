@@ -27,21 +27,6 @@ Only what survives reaches you, with a `path:line`, the evidence, and the smalle
 
 ---
 
-## Where it fits
-
-Two read-only review gates for [Spec Kit](https://github.com/github/spec-kit) on [oh-my-pi](https://github.com/can1357/oh-my-pi) (omp). [speckit-review](https://github.com/janbrennenstuhl/omp-speckit-review) checks the plan before you build. **branch-review checks the build before you merge.**
-
-```mermaid
-flowchart LR
-    S[specify] --> P[plan] --> T[tasks] --> SR[speckit-review] --> I[implement] --> C[converge] --> BR[branch-review] --> PR[pull request]
-    classDef here fill:#f3e3e7,stroke:#a5435a,stroke-width:2.5px,color:#1c2024
-    classDef gate stroke:#82878c,stroke-dasharray:5 5
-    class BR here
-    class SR gate
-```
-
-It works without Spec Kit too. Then the intent comes from the PR description or the commits.
-
 ## Why
 
 AI reviewers are cheap to run and expensive to read. Most of them bury two real bugs under twenty "consider renaming this" remarks. branch-review is built the other way around:
@@ -53,7 +38,7 @@ AI reviewers are cheap to run and expensive to read. Most of them bury two real 
 
 ## Quick start
 
-**1. Install the omp plugin**
+**1. Install the omp plugin.** branch-review runs on [oh-my-pi](https://github.com/can1357/oh-my-pi) (omp).
 
 ```sh
 git clone https://github.com/janbrennenstuhl/omp-branch-review
@@ -105,7 +90,7 @@ A local report with one verdict: **APPROVE**, **DISCUSS**, or **REQUEST CHANGES*
 net: -26 lines possible.
 ```
 
-*Illustrative example of the report format.*
+*Illustrative example of the report format, shortened.*
 
 Nine of the eleven candidates did not survive verification. You never see them, but they stay in `findings.json` for audit.
 
@@ -167,7 +152,7 @@ What is not measured yet: the model picks in [docs/models.md](docs/models.md) ar
 
 | Page | Read it to |
 |---|---|
-| [Installation](docs/installation.md) | Install the plugin and the Spec Kit extension |
+| [Installation](docs/installation.md) | Install the plugin and, if you want it, the Spec Kit extension |
 | [Models](docs/models.md) | Choose a model for each role, use a ready-made profile, tune the judge |
 | [Usage](docs/usage.md) | Use every mode and flag, read the report and the verdict |
 | [How it works](docs/how-it-works.md) | Understand the pipeline, the reviewers, the evidence rules and the safety guarantees |
